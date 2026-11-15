@@ -1,0 +1,32 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: virtudude <virtudude@protonmail.com>
+Date: Sat, 14 Nov 2026 22:03:12 -0500
+Subject: [PATCH] usb: typec: ucsi: clear role for non-data partners without
+ USB4 quirk
+
+The test for a partner without USB data support currently clears the USB
+role only when UCSI_USB4_IMPLIES_USB is set. Platforms without that quirk,
+including Glymur, can retain a device role for a charger-only partner.
+
+Clear the role when USB data is not advertised, except when the platform
+has the USB4 quirk and the partner advertises USB4. This preserves the
+USB4 exception while restoring role clearing on other platforms.
+
+Fixes: 0c8ee850572b ("usb: typec: ucsi: Add UCSI_USB4_IMPLIES_USB quirk for X1E80100")
+---
+ drivers/usb/typec/ucsi/ucsi.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
+index 5aab8ab9f013..f5a8ece927e0 100644
+--- a/drivers/usb/typec/ucsi/ucsi.c
++++ b/drivers/usb/typec/ucsi/ucsi.c
+@@ -1368,7 +1368,7 @@ static void ucsi_partner_change(struct ucsi_connector *con)
+ 	}
+ 
+ 	if ((!UCSI_CONSTAT(con, PARTNER_FLAG_USB)) &&
+-	    ((con->ucsi->quirks & UCSI_USB4_IMPLIES_USB) &&
++	    (!(con->ucsi->quirks & UCSI_USB4_IMPLIES_USB) ||
+ 	     (!(UCSI_CONSTAT(con, PARTNER_FLAG_USB4_GEN3) ||
+ 		UCSI_CONSTAT(con, PARTNER_FLAG_USB4_GEN4)))))
+ 		u_role = USB_ROLE_NONE;
