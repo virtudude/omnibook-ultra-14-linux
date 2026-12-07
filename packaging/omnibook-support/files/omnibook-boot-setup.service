@@ -1,0 +1,16 @@
+[Unit]
+Description=Set up booting for the HP OmniBook Ultra 14-kg0xxx
+Documentation=https://github.com/virtudude/omnibook-ultra-14-linux
+# Installs from the Live ISO don't carry its boot options over.
+ConditionPathExists=!/var/lib/omnibook-support/boot-setup-done
+ConditionKernelCommandLine=!rd.live.image
+ConditionPathIsReadWrite=/boot
+After=local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/omnibook-boot-setup
+ExecStartPost=/usr/bin/touch /var/lib/omnibook-support/boot-setup-done
+
+[Install]
+WantedBy=multi-user.target

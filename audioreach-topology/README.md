@@ -23,7 +23,7 @@ The generator reads `src/Driver/qcacsp_crd8480_KS_Position_WHQL/acdb_cal.acdb`.
 
 The upstream m4 tree is [Srinivas-Kandagatla/audioreach-topology](https://github.com/Srinivas-Kandagatla/audioreach-topology), branch `glymur`, pinned at commit `b94d118dff5f334b8633338268ccf148a482b1d2`. Without `-u`, `build.sh` clones it into `OUTDIR`.
 
-The tools needed are `python3`, `m4`, `alsatplg` (alsa-utils) and `git`.
+The tools needed are `python3`, `m4` and `alsatplg` (`alsa-topology-utils` on Fedora), plus `git` when `build.sh` clones the upstream tree.
 
 The output is `OUTDIR/GLYMUR-HP-OmniBook-Ultra-14-kg0xxx-tplg.bin` (`OUTDIR` defaults to `./out`). Install it as `/lib/firmware/qcom/glymur/GLYMUR-HP-OmniBook-Ultra-14-kg0xxx-tplg.bin`. The `.bin` contains HP's tuning data: keep it local.
 

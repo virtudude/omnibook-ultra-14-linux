@@ -1,0 +1,9 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0
+# On board 8F03, also serve HP's speaker modules: without them the kernel
+# refuses to play through the speakers.
+if [ "$(cat /sys/class/dmi/id/board_name 2> /dev/null)" = 8F03 ]; then
+	export DSP_LIBRARY_PATH=/usr/lib/dsp/adsp
+	exec /usr/bin/adsprpcd audiopd adsp
+fi
+exec /usr/bin/adsprpcd audiopd

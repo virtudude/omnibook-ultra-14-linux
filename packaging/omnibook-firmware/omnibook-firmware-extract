@@ -1,0 +1,134 @@
+#!/bin/bash
+# SPDX-License-Identifier: GPL-2.0
+# Install the HP OmniBook Ultra 14-kg0xxx firmware from HP's driver pack
+# (SoftPaq sp174082), which can't be redistributed.
+#
+#   omnibook-firmware-extract [--download | SOFTPAQ.exe | DIR]
+#   omnibook-firmware-extract --remove
+set -euo pipefail
+
+SOFTPAQ_URL=https://ftp.hp.com/pub/softpaq/sp174001-174500/sp174082.exe
+SOFTPAQ_SHA256=98fe80a7588e1c3cc4a460726c9907e28a1fd6e5f18669d9187554804002c7dd
+SHARE=/usr/share/omnibook-firmware
+STATE=/var/lib/omnibook-firmware
+MANIFEST=$STATE/manifest
+CACHE=/var/cache/omnibook-firmware
+DRACUT_CONF=/etc/dracut.conf.d/90-omnibook-hp-firmware.conf
+
+FW=/usr/lib/firmware/qcom/glymur/hp/omnibook-ultra-14-kg0xxx
+CDSP=/usr/share/hexagon-dsp/glymur/HP/OmniBook-Ultra-14-kg0xxx/dsp/cdsp
+ADSP=/usr/lib/dsp/adsp
+TPLG=/usr/lib/firmware/qcom/glymur/GLYMUR-HP-OmniBook-Ultra-14-kg0xxx-tplg.bin
+
+ADSP_DIR=qcsubsys_ext_adsp8480_fix_listen_WHQL
+CDSP_DIR=qcnspmcdm8480
+VIDEO_DIR=qcdx8480_5000
+ACDB_DIR=qcacsp_crd8480_KS_Position_WHQL
+FW_FILES="$ADSP_DIR/qcadsp8480.mbn $ADSP_DIR/adsp_dtbs.elf $ADSP_DIR/adspr.jsn $ADSP_DIR/adsps.jsn $ADSP_DIR/adspua.jsn
+	$CDSP_DIR/qccdsp8480.mbn $CDSP_DIR/cdsp_dtbs.elf $VIDEO_DIR/qcvss8480.mbn"
+ADSP_FILES="$ADSP_DIR/ADSP/spv5_module.so.1 $ADSP_DIR/ADSP/msppv5_module.so.1 $ADSP_DIR/ADSP/SAPlusCmnModule.so.1"
+# Firmware the audio and compute DSPs boot from the initramfs
+INITRAMFS_FILES="qcadsp8480.mbn adsp_dtbs.elf adspr.jsn adsps.jsn adspua.jsn qccdsp8480.mbn cdsp_dtbs.elf"
+
+usage() { sed -n '3,7p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2; }
+die() { echo "omnibook-firmware-extract: $*" >&2; exit 1; }
+
+[ "$(id -u)" = 0 ] || die "run as root"
+[ $# -eq 1 ] || usage
+
+regen_initramfs() {
+	echo "Rebuilding the initramfs"
+	dracut -f --regenerate-all -q || echo "warning: dracut failed; run 'dracut -f --regenerate-all'" >&2
+}
+
+remove() {
+	[ -f "$MANIFEST" ] || die "nothing installed (no $MANIFEST)"
+	while read -r f; do
+		rm -f -- "$f"
+	done < "$MANIFEST"
+	rm -f -- "$MANIFEST" "$DRACUT_CONF"
+	# Only the directories this script creates, deepest first
+	for d in "$FW" "${FW%/*}" "$CDSP" "${CDSP%/*}" "${CDSP%/*/*}" "${CDSP%/*/*/*}" \
+		"${CDSP%/*/*/*/*}" "$ADSP" "${ADSP%/*}"; do
+		rmdir --ignore-fail-on-non-empty "$d" 2> /dev/null || true
+	done
+	echo "Removed HP's firmware"
+	regen_initramfs
+}
+
+case $1 in
+-h | --help) usage ;;
+--remove) remove; exit 0 ;;
+--download)
+	mkdir -p "$CACHE"
+	INPUT=$CACHE/sp174082.exe
+	if [ ! -s "$INPUT" ] || ! echo "$SOFTPAQ_SHA256  $INPUT" | sha256sum -c --quiet 2> /dev/null; then
+		echo "Downloading $SOFTPAQ_URL (430 MiB)"
+		curl -fL --retry 3 -o "$INPUT.part" "$SOFTPAQ_URL"
+		mv "$INPUT.part" "$INPUT"
+	fi
+	echo "$SOFTPAQ_SHA256  $INPUT" | sha256sum -c --quiet || die "$INPUT: unexpected sha256"
+	;;
+*) INPUT=$1 ;;
+esac
+
+WORK=$(mktemp -d)
+trap 'rm -rf "$WORK"' EXIT
+
+if [ -d "$INPUT" ]; then
+	SRC=$(find "$INPUT" -type d -name "$ADSP_DIR" -print -quit)
+	[ -n "$SRC" ] || die "$INPUT: no $ADSP_DIR folder; is it HP's driver pack?"
+	SRC=$(dirname "$SRC")
+elif [ -f "$INPUT" ]; then
+	command -v 7z > /dev/null || die "7z is needed to unpack $INPUT"
+	echo "Unpacking $INPUT"
+	7z x -y -bso0 -bsp0 -o"$WORK/pack" "$INPUT" \
+		"src/Driver/$ADSP_DIR/*" "src/Driver/$CDSP_DIR/*" "src/Driver/$VIDEO_DIR/*" \
+		"src/Driver/$ACDB_DIR/acdb_cal.acdb" > /dev/null || die "$INPUT: 7z failed"
+	SRC=$WORK/pack/src/Driver
+else
+	die "$INPUT: no such file or directory"
+fi
+if [ -f "$INPUT" ] && ! echo "$SOFTPAQ_SHA256  $INPUT" | sha256sum -c --quiet 2> /dev/null; then
+	echo "warning: $INPUT is not SoftPaq sp174082, the tested pack; installing anyway" >&2
+fi
+
+for f in $FW_FILES $ADSP_FILES $ACDB_DIR/acdb_cal.acdb; do
+	[ -f "$SRC/$f" ] || die "missing from the driver pack: $f"
+done
+[ -d "$SRC/$CDSP_DIR/CDSP" ] || die "missing from the driver pack: $CDSP_DIR/CDSP"
+
+echo "Building the speaker topology from HP's ACDB"
+"$SHARE/audioreach-topology/build.sh" -u "$SHARE/audioreach-topology-upstream" \
+	"$SRC/$ACDB_DIR/acdb_cal.acdb" "$WORK/tplg" > "$WORK/tplg.log" 2>&1 ||
+	{ cat "$WORK/tplg.log" >&2; die "topology build failed"; }
+# Warnings flag ACDB data other than the tested pack's, which the speaker limits assume
+grep -i '^warning' "$WORK/tplg.log" >&2 || true
+
+mkdir -p "$STATE"
+touch "$MANIFEST"
+# Manifest first, so --remove finds files from a run that failed partway
+put() { # mode src dst
+	grep -qxF -- "$3" "$MANIFEST" || echo "$3" >> "$MANIFEST"
+	install -Dm"$1" "$2" "$3"
+}
+for f in $FW_FILES; do put 644 "$SRC/$f" "$FW/$(basename "$f")"; done
+for f in $ADSP_FILES; do put 644 "$SRC/$f" "$ADSP/$(basename "$f")"; done
+for f in "$SRC/$CDSP_DIR/CDSP"/*; do
+	[ -f "$f" ] && put 644 "$f" "$CDSP/$(basename "$f")"
+done
+put 644 "$WORK/tplg/$(basename "$TPLG")" "$TPLG"
+
+{
+	echo "# Written by omnibook-firmware-extract: the audio and compute DSPs boot"
+	echo "# from the initramfs, so their firmware has to be in it."
+	printf 'install_optional_items+="'
+	for f in $INITRAMFS_FILES; do printf ' %s' "$FW/$f"; done
+	echo ' "'
+} > "$DRACUT_CONF"
+
+command -v restorecon > /dev/null && restorecon -RF "$FW" "$CDSP" "$ADSP" "$TPLG" 2> /dev/null || true
+
+echo "Installed HP's firmware ($(wc -l < "$MANIFEST") files)"
+regen_initramfs
+echo "Reboot to load it."

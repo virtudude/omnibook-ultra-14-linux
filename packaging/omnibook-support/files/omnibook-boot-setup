@@ -1,0 +1,81 @@
+#!/bin/bash
+# SPDX-License-Identifier: GPL-2.0
+# Set the GRUB device tree and kernel options the HP OmniBook Ultra 14-kg0xxx needs.
+#
+#   omnibook-boot-setup [--force] [--root DIR]
+#
+# --force skips the board check; --root edits an image tree, not the boot entries.
+set -euo pipefail
+
+usage() { sed -n '3,7p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2; }
+ROOT= FORCE=
+while [ $# -gt 0 ]; do
+	case $1 in
+	--root) [ $# -ge 2 ] || usage; ROOT=$2; shift 2 ;;
+	--force) FORCE=1; shift ;;
+	*) usage ;;
+	esac
+done
+
+if [ -z "$ROOT" ] && [ -z "$FORCE" ] &&
+   [ "$(cat /sys/class/dmi/id/board_name 2> /dev/null)" != 8F03 ]; then
+	echo "omnibook-boot-setup: not an HP OmniBook Ultra 14-kg0xxx (board 8F03); nothing changed. Use --force to override." >&2
+	exit 0
+fi
+
+DTB=qcom/glymur-hp-omnibook-ultra-kg0xxx.dtb
+# mem_sleep_default=s2idle: deep (PSCI SYSTEM_SUSPEND) fails on this firmware.
+# fw_devlink.sync_state=timeout: the GPU's GMU node has no driver, so clock
+#   controllers never sync and leave boot-on power domains on.
+# deferred_probe_timeout=30: makes the previous option take effect on kernels
+#   built with CONFIG_DRIVER_DEFERRED_PROBE_TIMEOUT=-1, such as Fedora's.
+ARGS="mem_sleep_default=s2idle fw_devlink.sync_state=timeout deferred_probe_timeout=30"
+
+add_args_to_var() {
+	local file=$1 var=$2 arg cur
+	grep -q "^$var=" "$file" || echo "$var=\"\"" >> "$file"
+	# Normalise VAR='...' and VAR=word to VAR="..."
+	sed -i -e "s|^$var='\\([^'\"]*\\)'\$|$var=\"\\1\"|" \
+		-e "s|^$var=\\([^'\" ]*\\)\$|$var=\"\\1\"|" "$file"
+	if ! grep -q "^$var=\".*\"\$" "$file"; then
+		echo "omnibook-boot-setup: can't parse $var in $file; add these to it by hand: $ARGS" >&2
+		return 0
+	fi
+	for arg in $ARGS; do
+		cur=$(sed -n "s/^$var=\"\\(.*\\)\"\$/\\1/p" "$file")
+		# Already set here or in ${var}_DEFAULT
+		other=$(sed -n "s/^${var}_DEFAULT=//p" "$file" | tr -d "\"'")
+		case " $cur $other " in *" ${arg%%=*}="*) continue ;; esac
+		sed -i "s|^$var=\"\\(.*\\)\"\$|$var=\"\\1${cur:+ }$arg\"|" "$file"
+	done
+}
+
+GRUB=$ROOT/etc/default/grub
+if [ -f "$GRUB" ]; then
+	sed -i -e '$a\' "$GRUB" # appends below need a final newline
+	if grep -q '^GRUB_DEVICETREE=' "$GRUB"; then
+		sed -i "s|^GRUB_DEVICETREE=.*|GRUB_DEVICETREE=\"$DTB\"|" "$GRUB"
+	else
+		echo "GRUB_DEVICETREE=\"$DTB\"" >> "$GRUB"
+	fi
+	add_args_to_var "$GRUB" GRUB_CMDLINE_LINUX
+fi
+
+CMDLINE=$ROOT/etc/kernel/cmdline
+if [ -f "$CMDLINE" ]; then
+	for arg in $ARGS; do
+		grep -qE "(^|[[:space:]])${arg%%=*}=" "$CMDLINE" ||
+			sed -i "1s|[[:space:]]*\$| $arg|" "$CMDLINE"
+	done
+fi
+
+[ -z "$ROOT" ] || exit 0
+
+if command -v grubby > /dev/null && ls /boot/loader/entries/*.conf > /dev/null 2>&1; then
+	grubby --update-kernel=ALL --args="$ARGS" || true
+fi
+for dir in /lib/modules/*/; do
+	kver=$(basename "$dir")
+	[ -f "$dir/vmlinuz" ] || continue
+	OMNIBOOK_FORCE=$FORCE /usr/lib/kernel/install.d/95-omnibook-dtb.install add "$kver" || true
+done

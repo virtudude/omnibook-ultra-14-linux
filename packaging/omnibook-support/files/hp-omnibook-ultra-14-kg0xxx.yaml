@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: GPL-2.0
+machines:
+  HP OmniBook Ultra Laptop 14-kg0xxx:
+    DSP_LIBRARY_PATH: glymur/HP/OmniBook-Ultra-14-kg0xxx/dsp

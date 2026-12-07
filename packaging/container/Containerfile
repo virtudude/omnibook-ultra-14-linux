@@ -1,0 +1,4 @@
+FROM registry.fedoraproject.org/fedora:45
+RUN dnf -y install rpm-build rpmdevtools dnf-plugins-core git-core createrepo_c \
+        cpio curl python3 m4 alsa-utils alsa-topology-utils p7zip p7zip-plugins xz zstd && \
+    dnf clean all

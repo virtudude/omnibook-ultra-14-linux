@@ -27,7 +27,7 @@ shift $((OPTIND - 1))
 INPUT=$1
 OUT=${2:-$PWD/out}
 
-for tool in m4 alsatplg python3 git; do
+for tool in m4 alsatplg python3; do
 	command -v "$tool" > /dev/null || { echo "missing: $tool" >&2; exit 1; }
 done
 
@@ -52,23 +52,24 @@ if [ "$(sha256sum < "$ACDB" | cut -d' ' -f1)" != "$ACDB_SHA256" ]; then
 fi
 
 if [ -z "$UPSTREAM" ]; then
+	command -v git > /dev/null || { echo "missing: git (to clone the upstream tree; or pass -u)" >&2; exit 1; }
 	UPSTREAM=$OUT/audioreach-topology
 	[ -d "$UPSTREAM/.git" ] ||
 		git clone -q --branch "$UPSTREAM_BRANCH" "$UPSTREAM_URL" "$UPSTREAM"
 	git -C "$UPSTREAM" checkout -q "$UPSTREAM_COMMIT"
 fi
-if [ "$(git -C "$UPSTREAM" rev-parse HEAD 2>/dev/null)" != "$UPSTREAM_COMMIT" ]; then
+if [ -d "$UPSTREAM/.git" ] && [ "$(git -C "$UPSTREAM" rev-parse HEAD 2>/dev/null)" != "$UPSTREAM_COMMIT" ]; then
 	echo "warning: $UPSTREAM is not at $UPSTREAM_COMMIT" >&2
 fi
 
 mkdir -p "$WORK/gen"
-python3 -I "$HERE/tools/gen_m4.py" "$ACDB" "$WORK/gen"
+python3 -I -B "$HERE/tools/gen_m4.py" "$ACDB" "$WORK/gen"
 m4 -I "$WORK/gen" -I "$HERE/m4" -I "$UPSTREAM" "$HERE/m4/$NAME.m4" > "$WORK/$NAME.conf"
 alsatplg -c "$WORK/$NAME.conf" -o "$WORK/$NAME-tplg.bin" > "$WORK/alsatplg.log" 2>&1 ||
 	{ cat "$WORK/alsatplg.log" >&2; exit 1; }
 # upstream's shared mixers name widgets this topology does not instantiate
 grep -v "undefined s\(ink\|ource\) widget/stream" "$WORK/alsatplg.log" >&2 || true
-python3 -I "$HERE/tools/check_blobs.py" "$WORK/$NAME.conf"
+python3 -I -B "$HERE/tools/check_blobs.py" "$WORK/$NAME.conf"
 mv "$WORK/$NAME-tplg.bin" "$OUT/"
 sha256sum "$OUT/$NAME-tplg.bin"
 echo "install as /lib/firmware/qcom/glymur/$NAME-tplg.bin"

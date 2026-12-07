@@ -1,0 +1,12 @@
+# Same id as "dnf copr enable" writes; priority=10 keeps this kernel ahead of Fedora's.
+[copr:copr.fedorainfracloud.org:virtudude:omnibook-ultra-14]
+name=Copr repo for omnibook-ultra-14 owned by virtudude
+baseurl=https://download.copr.fedorainfracloud.org/results/virtudude/omnibook-ultra-14/fedora-$releasever-$basearch/
+type=rpm-md
+skip_if_unavailable=True
+gpgcheck=1
+gpgkey=https://download.copr.fedorainfracloud.org/results/virtudude/omnibook-ultra-14/pubkey.gpg
+repo_gpgcheck=0
+enabled=1
+enabled_metadata=1
+priority=10

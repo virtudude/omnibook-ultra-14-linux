@@ -1,0 +1,51 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0
+# Give every kernel's boot entry, rescue included, the HP OmniBook Ultra 14-kg0xxx
+# device tree, copied from another kernel when it doesn't ship one.
+COMMAND=$1
+KVER=$2
+DTB=glymur-hp-omnibook-ultra-kg0xxx.dtb
+
+[ -n "${OMNIBOOK_FORCE:-}" ] || [ "$(cat /sys/class/dmi/id/board_name 2> /dev/null)" = 8F03 ] || exit 0
+
+
+# "" when /boot is its own filesystem, "/boot" when it isn't
+entry_prefix() {
+	sed -n 's|^linux[[:space:]]\{1,\}\(.*\)/vmlinuz-.*|\1|p' "$1" | head -n 1
+}
+
+# 20-grub.install omits the prefix, wrong when /boot isn't its own filesystem.
+# GRUB's BLS parser stops at the first blank line.
+set_dt() {
+	entry=$1 dir=$2
+	sed -i '/^[[:space:]]*$/d' "$entry"
+	path="$(entry_prefix "$entry")/$dir/qcom/$DTB"
+	if grep -q '^devicetree ' "$entry"; then
+		sed -i "s|^devicetree .*|devicetree $path|" "$entry"
+	else
+		echo "devicetree $path" >> "$entry"
+	fi
+}
+
+case $COMMAND in
+add)
+	if [ ! -f "/boot/dtb-$KVER/qcom/$DTB" ]; then
+		SRC=$(ls -t /lib/modules/*/dtb/qcom/"$DTB" 2> /dev/null | head -n 1)
+		[ -n "$SRC" ] || exit 0
+		install -Dm644 "$SRC" "/boot/dtb-$KVER/qcom/$DTB"
+	fi
+	for e in /boot/loader/entries/*"$KVER".conf; do
+		[ -f "$e" ] && set_dt "$e" "dtb-$KVER"
+	done
+	for e in /boot/loader/entries/*-0-rescue.conf; do
+		[ -f "$e" ] || continue
+		rescue=$(sed -n 's|^linux[[:space:]]\{1,\}.*/vmlinuz-\(0-rescue-[^[:space:]]*\).*|\1|p' "$e" | head -n 1)
+		[ -n "$rescue" ] || continue
+		if [ ! -f "/boot/dtb-$rescue/qcom/$DTB" ]; then
+			install -Dm644 "/boot/dtb-$KVER/qcom/$DTB" "/boot/dtb-$rescue/qcom/$DTB"
+		fi
+		set_dt "$e" "dtb-$rescue"
+	done
+	;;
+esac
+exit 0
