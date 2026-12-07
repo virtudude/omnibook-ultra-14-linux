@@ -6,7 +6,9 @@ Linux support for the HP OmniBook Ultra 14-kg0xxx (board 8F03, Snapdragon X2 Eli
 
 | Directory | Contents |
 |---|---|
-| `kernel/` | Patch series against v7.4-rc2, a provenance table and a config fragment |
+| `kernel/` | Patch series against v7.4-rc5, a provenance table and a config fragment |
+| `packaging/` | Fedora packages: the kernel (Fedora's, with `kernel/`), `omnibook-support` and `omnibook-firmware` |
+| `image/` | The Live ISOs: Fedora Workstation (GNOME) or KDE Plasma with this laptop's kernel and packages |
 | `ucm2/` | ALSA UCM files, laid out like `/usr/share/alsa/ucm2` |
 | `audioreach-topology/` | Generator for the speaker DSP topology, run against HP's driver pack |
 
@@ -34,9 +36,33 @@ Known issues:
 - AV1 hardware decode output isn't bit-exact.
 - The keyboard backlight stays lit in suspend until its timeout (`kbd_backlight_timeout`, 30 s by default) expires.
 
+## Install on Fedora
+
+Secure Boot must be off: these kernels aren't signed.
+
+Built and tested only on the HP OmniBook Ultra 14-kg0xxx. The kernel and the Live ISOs keep Fedora's device trees for other Snapdragon X laptops, so those may boot, but some patches change code they share (audio, WSA884x amps) and nobody has tested them there.
+
+On Fedora 45 (aarch64):
+
+```
+sudo dnf copr enable virtudude/omnibook-ultra-14
+sudo dnf install kernel omnibook-support omnibook-firmware
+sudo omnibook-firmware-extract --download
+```
+
+Then reboot. The packages are:
+
+- `kernel`: Fedora's kernel package rebuilt with `kernel/` and `kernel/omnibook.config`, release `…omnibookN`. The COPR repository has priority over Fedora's, so Fedora's kernels, which lack these patches, don't replace it.
+- `omnibook-support`: the UCM files, the device tree and kernel command line setup (`omnibook-boot-setup`), a kernel-install hook that gives every kernel this board's device tree, the `adsprpcd` and FastRPC settings, and GPU firmware in the initramfs.
+- `omnibook-firmware`: `omnibook-firmware-extract`, which installs the firmware below from HP's driver pack and builds the speaker topology. `--download` fetches SoftPaq sp174082 from HP; you can also pass your own copy.
+
+For a new install, either Live ISO from `image/` (Workstation with GNOME, or KDE Plasma) has all of this already: boot it with Secure Boot off, install, and run `omnibook-firmware-extract --download`. Its kernel picks this board's device tree on its own.
+
+`packaging/README.md` covers building the packages and the ISO.
+
 ## Kernel
 
-Apply `kernel/` to v7.4-rc2 as described in `kernel/README.md` and merge `kernel/omnibook.config` into your config. The device tree is `qcom/glymur-hp-omnibook-ultra-kg0xxx.dtb`.
+Apply `kernel/` to v7.4-rc5 as described in `kernel/README.md` and merge `kernel/omnibook.config` into your config. The device tree is `qcom/glymur-hp-omnibook-ultra-kg0xxx.dtb`.
 
 Recommended kernel command line:
 

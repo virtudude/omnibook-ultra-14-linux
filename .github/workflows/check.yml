@@ -1,0 +1,62 @@
+name: check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  kernel-series:
+    runs-on: ubuntu-24.04-arm
+    container: registry.fedoraproject.org/fedora:45
+    steps:
+      # git before checkout, so that the checkout is a repository
+      - name: Install build tools
+        run: >
+          dnf -y -q install git-core make gcc flex bison bc perl python3 openssl-devel
+          elfutils-libelf-devel dtc rpm cpio curl xz rpm-build
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/omnibook-srpm
+          key: fedora-srpm-${{ hashFiles('packaging/kernel/release.conf') }}
+      - name: Check the series
+        run: packaging/kernel/check-series.sh "$RUNNER_TEMP/check"
+      - name: Build the kernel source RPM
+        run: |
+          . packaging/kernel/release.conf
+          packaging/kernel/prepare-srpm.sh -o "$RUNNER_TEMP/srpms" -n "$OMNIBOOK_BUILD" "$FEDORA_KERNEL"
+
+  support-packages:
+    runs-on: ubuntu-24.04-arm
+    container: registry.fedoraproject.org/fedora:45
+    steps:
+      - name: Install build tools
+        run: dnf -y -q install git-core rpm-build dnf-plugins-core curl
+      - uses: actions/checkout@v4
+        with:
+          # make-srpm.sh numbers releases by commit count
+          fetch-depth: 0
+      - name: Build
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          for name in omnibook-support omnibook-firmware; do
+            packaging/make-srpm.sh "$name" "$RUNNER_TEMP/srpms"
+            srpm=$(ls "$RUNNER_TEMP"/srpms/"$name"-*.src.rpm)
+            dnf -y -q builddep "$srpm"
+            rpmbuild --rebuild --define "_topdir $RUNNER_TEMP/rpmbuild" "$srpm"
+          done
+      - name: Install
+        run: dnf -y -q install "$RUNNER_TEMP"/rpmbuild/RPMS/noarch/*.rpm && rpm -q omnibook-support omnibook-firmware
+      - name: Boot setup on a sample configuration
+        run: |
+          mkdir -p "$RUNNER_TEMP/img/etc/default" "$RUNNER_TEMP/img/etc/kernel"
+          printf 'GRUB_CMDLINE_LINUX="rhgb quiet"\n' > "$RUNNER_TEMP/img/etc/default/grub"
+          echo "root=UUID=x ro rhgb quiet" > "$RUNNER_TEMP/img/etc/kernel/cmdline"
+          omnibook-boot-setup --root "$RUNNER_TEMP/img"
+          omnibook-boot-setup --root "$RUNNER_TEMP/img"
+          grep -qx 'GRUB_DEVICETREE="qcom/glymur-hp-omnibook-ultra-kg0xxx.dtb"' "$RUNNER_TEMP/img/etc/default/grub"
+          [ "$(grep -o mem_sleep_default "$RUNNER_TEMP/img/etc/default/grub" | wc -l)" = 1 ]
+          [ "$(grep -o mem_sleep_default "$RUNNER_TEMP/img/etc/kernel/cmdline" | wc -l)" = 1 ]
