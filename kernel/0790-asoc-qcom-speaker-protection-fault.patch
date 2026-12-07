@@ -41,7 +41,7 @@ Assisted-by: Claude:claude-opus-5-5
  3 files changed, 119 insertions(+), 3 deletions(-)
 
 diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
-index 05e000bb7024..c0f5059d77b2 100644
+index ee6d1194aca8..3bb948fd38f0 100644
 --- a/sound/soc/qcom/qdsp6/audioreach.c
 +++ b/sound/soc/qcom/qdsp6/audioreach.c
 @@ -4,6 +4,7 @@
@@ -67,7 +67,7 @@ index 05e000bb7024..c0f5059d77b2 100644
  /* SubGraph Config */
  struct apm_sub_graph_data {
  	struct apm_sub_graph_cfg sub_graph_cfg;
-@@ -1640,8 +1649,8 @@ static int audioreach_vol_db_send(struct q6apm *apm, const struct audioreach_mod
+@@ -1646,8 +1655,8 @@ static int audioreach_vol_db_send(struct q6apm *apm, const struct audioreach_mod
   *
   * While the graph is open in the DSP, the step is sent to VOL_CTRL and every
   * MSPP of the graph and kept only if all took it. A failed write leaves the
@@ -78,7 +78,7 @@ index 05e000bb7024..c0f5059d77b2 100644
   *
   * Return: 1 if the step changed, 0 if not, or a negative error code.
   */
-@@ -1665,6 +1674,9 @@ int audioreach_vol_db_set(struct q6apm *apm, struct audioreach_module *vol, u32
+@@ -1671,6 +1680,9 @@ int audioreach_vol_db_set(struct q6apm *apm, struct audioreach_module *vol, u32
  		info->vol_live = false;
  	}
  
@@ -88,7 +88,7 @@ index 05e000bb7024..c0f5059d77b2 100644
  	return rc;
  }
  EXPORT_SYMBOL_GPL(audioreach_vol_db_set);
-@@ -1930,8 +1942,10 @@ static int audioreach_sp_check_graph(struct q6apm_graph *graph);
+@@ -1936,8 +1948,10 @@ static int audioreach_sp_check_graph(struct q6apm_graph *graph);
   */
  int audioreach_sp_session_begin(struct q6apm_graph *graph)
  {
@@ -100,7 +100,7 @@ index 05e000bb7024..c0f5059d77b2 100644
  	if (rc)
  		return rc;
  
-@@ -1939,11 +1953,88 @@ int audioreach_sp_session_begin(struct q6apm_graph *graph)
+@@ -1945,11 +1959,88 @@ int audioreach_sp_session_begin(struct q6apm_graph *graph)
  		.active = true,
  		.mode = READ_ONCE(sp_operation_mode),
  	};
@@ -189,7 +189,7 @@ index 05e000bb7024..c0f5059d77b2 100644
  /**
   * audioreach_sp_session_end() - finish the SP setup of a WSA RX graph
   * @graph: the graph
-@@ -1972,6 +2063,14 @@ int audioreach_sp_session_end(struct q6apm_graph *graph, int rc)
+@@ -1978,6 +2069,14 @@ int audioreach_sp_session_end(struct q6apm_graph *graph, int rc)
  		dev_err(dev, "SP: speaker protection is required and this graph has no SP RX/VI; refusing\n");
  		return -EPERM;
  	}
@@ -283,7 +283,7 @@ Assisted-by: Claude:claude-opus-5-5
  1 file changed, 137 insertions(+), 2 deletions(-)
 
 diff --git a/sound/soc/qcom/x1e80100.c b/sound/soc/qcom/x1e80100.c
-index 9163c9563cfb..62e1016cd9bf 100644
+index 59e82075db56..fb9a764cb326 100644
 --- a/sound/soc/qcom/x1e80100.c
 +++ b/sound/soc/qcom/x1e80100.c
 @@ -7,11 +7,13 @@
@@ -312,7 +312,7 @@ index 9163c9563cfb..62e1016cd9bf 100644
  };
  
  /*
-@@ -126,11 +133,136 @@ static int x1e80100_register_sp_speakers(struct snd_soc_pcm_runtime *rtd)
+@@ -126,6 +133,129 @@ static int x1e80100_register_sp_speakers(struct snd_soc_pcm_runtime *rtd)
  	return audioreach_sp_register_speaker_map(tzs, names, num, lane_order);
  }
  
@@ -442,14 +442,16 @@ index 9163c9563cfb..62e1016cd9bf 100644
  static void x1e80100_snd_exit(struct snd_soc_pcm_runtime *rtd)
  {
  	struct x1e80100_snd_data *data = snd_soc_card_get_drvdata(rtd->card);
+@@ -133,6 +263,8 @@ static void x1e80100_snd_exit(struct snd_soc_pcm_runtime *rtd)
  
- 	if (snd_soc_rtd_to_cpu(rtd, 0)->id == WSA_CODEC_DMA_RX_0) {
+ 	switch (cpu_dai->id) {
+ 	case WSA_CODEC_DMA_RX_0:
 +		x1e80100_sp_fault_unregister(data);
 +		data->sp_rtd = NULL;
  		audioreach_sp_register_speaker_map(NULL, NULL, 0, false);
  		audioreach_sp_set_hpf_speakers(0);
  		audioreach_sp_set_full_scale(NULL, 0);
-@@ -325,8 +457,9 @@ static int x1e80100_snd_late_probe(struct snd_soc_card *card)
+@@ -336,8 +468,9 @@ static int x1e80100_snd_late_probe(struct snd_soc_card *card)
  	struct x1e80100_snd_data *data = snd_soc_card_get_drvdata(card);
  	int ret;
  
@@ -461,7 +463,7 @@ index 9163c9563cfb..62e1016cd9bf 100644
  
  	/* The DAPM mux controls only exist once the widgets do */
  	ret = snd_soc_dapm_new_widgets(card);
-@@ -359,6 +492,7 @@ static int x1e80100_snd_init(struct snd_soc_pcm_runtime *rtd)
+@@ -370,6 +503,7 @@ static int x1e80100_snd_init(struct snd_soc_pcm_runtime *rtd)
  		ret = x1e80100_register_sp_speakers(rtd);
  		if (ret)
  			return ret;
@@ -469,7 +471,7 @@ index 9163c9563cfb..62e1016cd9bf 100644
  		data->op_point = x1e80100_op_wanted(data);
  		fallthrough;
  	case WSA_CODEC_DMA_RX_1:
-@@ -614,6 +748,7 @@ static int x1e80100_platform_probe(struct platform_device *pdev)
+@@ -625,6 +759,7 @@ static int x1e80100_platform_probe(struct platform_device *pdev)
  	if (!data)
  		return -ENOMEM;
  

@@ -23,10 +23,10 @@ Assisted-by: Claude:claude-opus-5-5
  1 file changed, 95 insertions(+), 60 deletions(-)
 
 diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
-index e996be54c42e..ea1883063216 100644
+index c760ec20b550..385d71542621 100644
 --- a/sound/soc/qcom/qdsp6/audioreach.c
 +++ b/sound/soc/qcom/qdsp6/audioreach.c
-@@ -1866,9 +1866,9 @@ static void audioreach_arm_vi_calibration(void)
+@@ -1872,9 +1872,9 @@ static void audioreach_arm_vi_calibration(void)
  
  static int audioreach_speaker_protection_vi(struct q6apm_graph *graph,
  					    const struct audioreach_module *module,
@@ -38,7 +38,7 @@ index e996be54c42e..ea1883063216 100644
  	u32 num_channels = mcfg->num_channels;
  	struct apm_module_sp_vi_op_mode_cfg *op_cfg;
  	struct apm_module_sp_vi_channel_map_cfg *cm_cfg;
-@@ -1958,71 +1958,83 @@ static int audioreach_speaker_protection_vi(struct q6apm_graph *graph,
+@@ -1964,71 +1964,83 @@ static int audioreach_speaker_protection_vi(struct q6apm_graph *graph,
  
  	kfree(pkt);
  
@@ -176,7 +176,7 @@ index e996be54c42e..ea1883063216 100644
  }
  
  /* Keep each SET_CFG small; a larger single parameter is sent on its own */
-@@ -2112,8 +2124,11 @@ static int audioreach_speaker_protection_send_static_cfg(struct q6apm_graph *gra
+@@ -2118,8 +2130,11 @@ static int audioreach_speaker_protection_send_static_cfg(struct q6apm_graph *gra
  	const u32 *word;
  	int total, rc = 0, chunk = 0;
  
@@ -190,7 +190,7 @@ index e996be54c42e..ea1883063216 100644
  
  	size = le32_to_cpu(module->data->size);
  	word = (const u32 *)module->data->data;
-@@ -2246,16 +2261,36 @@ int audioreach_set_media_format(struct q6apm_graph *graph,
+@@ -2252,16 +2267,36 @@ int audioreach_set_media_format(struct q6apm_graph *graph,
  			rc = audioreach_speaker_protection_static_cfg(graph, module);
  		if (!rc)
  			rc = audioreach_module_enable(graph, module, true);

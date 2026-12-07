@@ -1,87 +1,82 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: virtudude <virtudude@protonmail.com>
 Date: Wed, 11 Nov 2026 00:00:00 +0000
-Subject: [PATCH 0/23] ASoC: qcom: WSA speaker protection with V/I feedback (RFC)
+Subject: [PATCH 0/21] ASoC: qcom: WSA speaker protection with V/I feedback (RFC)
 
 The 23-patch speaker protection RFC from Srinivas Kandagatla, with
-patches by Ravi Hothi. Patches 22 and 23 are board DTS changes for
-glymur-crd and the ThinkPad T14s Gen 7; they stay here so the series
-remains one unit.
+patches by Ravi Hothi, without its last two: board DTS changes for
+glymur-crd and the ThinkPad T14s Gen 7 (RFC 22/23 and 23/23), which this
+laptop doesn't need and which would move those boards onto the RFC's
+speaker protection path untested.
 
- 1/23 ASoC: soc-core: allow default ch_maps on links with more than 8 DAIs
+ 1/21 ASoC: soc-core: allow default ch_maps on links with more than 8 DAIs
      Author: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
      Message-ID: <20261023171433.820092-2-srinivas.kandagatla@oss.qualcomm.com>
- 2/23 ASoC: soc-pcm: add multi_direction_codecs link flag
+ 2/21 ASoC: soc-pcm: add multi_direction_codecs link flag
      Author: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
      Message-ID: <20261023171433.820092-3-srinivas.kandagatla@oss.qualcomm.com>
- 3/23 ASoC: qcom: sdw: add per-direction stream runtimes for multi_direction links
+ 3/21 ASoC: qcom: sdw: add per-direction stream runtimes for multi_direction links
      Author: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
      Message-ID: <20261023171433.820092-4-srinivas.kandagatla@oss.qualcomm.com>
- 4/23 ASoC: dt-bindings: qcom,wsa8840: allow one sound DAI cell
+ 4/21 ASoC: dt-bindings: qcom,wsa8840: allow one sound DAI cell
      Author: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
      Message-ID: <20261023171433.820092-5-srinivas.kandagatla@oss.qualcomm.com>
- 5/23 ASoC: codecs: wsa884x: add VI sense capture DAI
+ 5/21 ASoC: codecs: wsa884x: add VI sense capture DAI
      Author: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
      Message-ID: <20261023171433.820092-6-srinivas.kandagatla@oss.qualcomm.com>
- 6/23 ASoC: codecs: wsa884x: register the die temperature as a thermal zone
+ 6/21 ASoC: codecs: wsa884x: register the die temperature as a thermal zone
      Author: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
      Message-ID: <20261023171433.820092-7-srinivas.kandagatla@oss.qualcomm.com>
- 7/23 ASoC: qcom: audioreach: add control link support to graphs
+ 7/21 ASoC: qcom: audioreach: add control link support to graphs
      Author: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
      Message-ID: <20261023171433.820092-8-srinivas.kandagatla@oss.qualcomm.com>
- 8/23 ASoC: qcom: audioreach: run VI module in calibration mode with per-speaker events
+ 8/21 ASoC: qcom: audioreach: run VI module in calibration mode with per-speaker events
      Author: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
      Message-ID: <20261023171433.820092-9-srinivas.kandagatla@oss.qualcomm.com>
- 9/23 ASoC: qcom: q6apm-dai: add S32_LE format support
+ 9/21 ASoC: qcom: q6apm-dai: add S32_LE format support
      Author: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
      Message-ID: <20261023171433.820092-10-srinivas.kandagatla@oss.qualcomm.com>
-10/23 ASoC: qcom: audioreach: support up to four speakers in VI feedback
+10/21 ASoC: qcom: audioreach: support up to four speakers in VI feedback
      Author: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
      Message-ID: <20261023171433.820092-11-srinivas.kandagatla@oss.qualcomm.com>
-11/23 ASoC: qcom: audioreach: cache VI calibration results per speaker
+11/21 ASoC: qcom: audioreach: cache VI calibration results per speaker
      Author: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
      Message-ID: <20261023171433.820092-12-srinivas.kandagatla@oss.qualcomm.com>
-12/23 ASoC: qcom: audioreach: make the speaker protection operation mode configurable
+12/21 ASoC: qcom: audioreach: make the speaker protection operation mode configurable
      Author: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
      Message-ID: <20261023171433.820092-13-srinivas.kandagatla@oss.qualcomm.com>
-13/23 ASoC: qcom: audioreach: send cached R0/T0 to the VI module in normal mode
+13/21 ASoC: qcom: audioreach: send cached R0/T0 to the VI module in normal mode
      Author: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
      Message-ID: <20261023171433.820092-14-srinivas.kandagatla@oss.qualcomm.com>
-14/23 ASoC: qcom: audioreach: send static cfg blobs to speaker protection modules
+14/21 ASoC: qcom: audioreach: send static cfg blobs to speaker protection modules
      Author: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
      Message-ID: <20261023171433.820092-15-srinivas.kandagatla@oss.qualcomm.com>
-15/23 ASoC: qcom: audioreach: add speaker protection mixer controls
+15/21 ASoC: qcom: audioreach: add speaker protection mixer controls
      Author: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
      Message-ID: <20261023171433.820092-16-srinivas.kandagatla@oss.qualcomm.com>
-16/23 ASoC: qcom: audioreach: pin SPEAKER_PROTECTION_VI media format
+16/21 ASoC: qcom: audioreach: pin SPEAKER_PROTECTION_VI media format
      Author: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
      Message-ID: <20261023171433.820092-17-srinivas.kandagatla@oss.qualcomm.com>
-17/23 ASoC: qcom: audioreach: add live speaker temperature (T0) readback
+17/21 ASoC: qcom: audioreach: add live speaker temperature (T0) readback
      Author: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
      Message-ID: <20261023171433.820092-18-srinivas.kandagatla@oss.qualcomm.com>
-18/23 ASoC: qcom: audioreach: add speaker protection calibration state control
+18/21 ASoC: qcom: audioreach: add speaker protection calibration state control
      Author: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
      Message-ID: <20261023171433.820092-19-srinivas.kandagatla@oss.qualcomm.com>
-19/23 ASoC: qcom: audioreach: keep the last VI calibration result until the DSP reports
+19/21 ASoC: qcom: audioreach: keep the last VI calibration result until the DSP reports
      Author: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
      Message-ID: <20261023171433.820092-20-srinivas.kandagatla@oss.qualcomm.com>
-20/23 ASoC: qcom: x1e80100: carry WSA VI feedback on the WSA Playback BE link
+20/21 ASoC: qcom: x1e80100: carry WSA VI feedback on the WSA Playback BE link
      Author: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
      Message-ID: <20261023171433.820092-21-srinivas.kandagatla@oss.qualcomm.com>
-21/23 ASoC: qcom: x1e80100: register WSA speaker thermal zones for speaker protection
+21/21 ASoC: qcom: x1e80100: register WSA speaker thermal zones for speaker protection
      Author: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
      Message-ID: <20261023171433.820092-22-srinivas.kandagatla@oss.qualcomm.com>
-22/23 arm64: dts: qcom: glymur-crd: add WSA speaker protection VI feedback
-     Author: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
-     Message-ID: <20261023171433.820092-23-srinivas.kandagatla@oss.qualcomm.com>
-23/23 arm64: dts: qcom: mahua-t14s: add WSA speaker protection VI feedback
-     Author: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-     Message-ID: <20261023171433.820092-24-srinivas.kandagatla@oss.qualcomm.com>
 
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 Date: Fri, 23 Oct 2026 18:14:11 +0100
-Subject: [PATCH 1/23] ASoC: soc-core: allow default ch_maps on links with more than
+Subject: [PATCH 1/21] ASoC: soc-core: allow default ch_maps on links with more than
  8 DAIs
 
 snd_soc_compensate_channel_connection_map() builds the default channel
@@ -99,10 +94,10 @@ Link: https://lore.kernel.org/r/20261023171433.820092-2-srinivas.kandagatla@oss.
  1 file changed, 33 insertions(+), 13 deletions(-)
 
 diff --git a/sound/soc/soc-core.c b/sound/soc/soc-core.c
-index 2492ecc1beeb..eb878528fd2c 100644
+index 70398e866ff2..e4cc7cec098e 100644
 --- a/sound/soc/soc-core.c
 +++ b/sound/soc/soc-core.c
-@@ -912,20 +912,40 @@ static int snd_soc_compensate_channel_connection_map(struct snd_soc_card *card,
+@@ -916,20 +916,40 @@ static int snd_soc_compensate_channel_connection_map(struct snd_soc_card *card,
  	if (dai_link->ch_maps)
  		goto sanity_check;
  
@@ -159,7 +154,7 @@ index 2492ecc1beeb..eb878528fd2c 100644
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 Date: Fri, 23 Oct 2026 18:14:12 +0100
-Subject: [PATCH 2/23] ASoC: soc-pcm: add multi_direction_codecs link flag
+Subject: [PATCH 2/21] ASoC: soc-pcm: add multi_direction_codecs link flag
 
 Speaker protection needs the amplifiers' V/I sense capture running
 whenever the speakers play. Putting the capture codec DAIs on the
@@ -546,7 +541,7 @@ index ef8ccf52798e..5dbd0a78933a 100644
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 Date: Fri, 23 Oct 2026 18:14:13 +0100
-Subject: [PATCH 3/23] ASoC: qcom: sdw: add per-direction stream runtimes for
+Subject: [PATCH 3/21] ASoC: qcom: sdw: add per-direction stream runtimes for
  multi_direction links
 
 A SoundWire BE link with multi_direction_codecs carries codec DAIs of
@@ -909,7 +904,7 @@ index 6576b47a4c8c..e72424ce5cb0 100644
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
 Date: Fri, 23 Oct 2026 18:14:14 +0100
-Subject: [PATCH 4/23] ASoC: dt-bindings: qcom,wsa8840: allow one sound DAI cell
+Subject: [PATCH 4/21] ASoC: dt-bindings: qcom,wsa8840: allow one sound DAI cell
 
 The codec now has a VI sense capture DAI next to the playback DAI, so
 boards which wire up speaker protection need to address them separately.
@@ -942,7 +937,7 @@ index 866c5e780fb0..42ae6d60a874 100644
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
 Date: Fri, 23 Oct 2026 18:14:15 +0100
-Subject: [PATCH 5/23] ASoC: codecs: wsa884x: add VI sense capture DAI
+Subject: [PATCH 5/21] ASoC: codecs: wsa884x: add VI sense capture DAI
 
 The VI sense port carries the voltage and current sense data that DSP
 speaker protection needs, but it is described as a sink port next to
@@ -1164,7 +1159,7 @@ index f58ce92c46d4..534e8c4231b0 100644
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 Date: Fri, 23 Oct 2026 18:14:16 +0100
-Subject: [PATCH 6/23] ASoC: codecs: wsa884x: register the die temperature as a
+Subject: [PATCH 6/21] ASoC: codecs: wsa884x: register the die temperature as a
  thermal zone
 
 Speaker protection pairs each speaker's calibrated resistance with the
@@ -1291,7 +1286,7 @@ index 534e8c4231b0..c8d3c353ec34 100644
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 Date: Fri, 23 Oct 2026 18:14:17 +0100
-Subject: [PATCH 7/23] ASoC: qcom: audioreach: add control link support to graphs
+Subject: [PATCH 7/21] ASoC: qcom: audioreach: add control link support to graphs
 
 The speaker protection modules exchange calibration state over a
 control link, which the topology describes but the driver never sends
@@ -1335,7 +1330,7 @@ index cf8ab6b85e34..7ab8e11ca5c2 100644
  #define AR_TKN_U32_CONTAINER_INSTANCE_ID	100
  #define AR_TKN_U32_CONTAINER_CAPABILITY_ID	101
 diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
-index d2dc5d37bccf..9e45634cafbc 100644
+index aa1f4e296764..afa8e0159570 100644
 --- a/sound/soc/qcom/qdsp6/audioreach.c
 +++ b/sound/soc/qcom/qdsp6/audioreach.c
 @@ -109,6 +109,26 @@ struct apm_mod_conn_list_params {
@@ -1585,7 +1580,7 @@ index 9092359ccf90..96409075b294 100644
  };
  
 diff --git a/sound/soc/qcom/qdsp6/topology.c b/sound/soc/qcom/qdsp6/topology.c
-index 612d8f03e6e9..5de7e821e5f4 100644
+index aa2ab2b058d0..5dd7f2c51d5c 100644
 --- a/sound/soc/qcom/qdsp6/topology.c
 +++ b/sound/soc/qcom/qdsp6/topology.c
 @@ -97,6 +97,7 @@ static struct audioreach_sub_graph *audioreach_tplg_alloc_sub_graph(struct q6apm
@@ -1760,7 +1755,7 @@ index 612d8f03e6e9..5de7e821e5f4 100644
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
 Date: Fri, 23 Oct 2026 18:14:18 +0100
-Subject: [PATCH 8/23] ASoC: qcom: audioreach: run VI module in calibration mode
+Subject: [PATCH 8/21] ASoC: qcom: audioreach: run VI module in calibration mode
  with per-speaker events
 
 Put the speaker protection and VI modules in calibration mode and
@@ -1780,10 +1775,10 @@ Link: https://lore.kernel.org/r/20261023171433.820092-9-srinivas.kandagatla@oss.
  3 files changed, 146 insertions(+), 17 deletions(-)
 
 diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
-index 9e45634cafbc..75995426b9f6 100644
+index afa8e0159570..570aadb76994 100644
 --- a/sound/soc/qcom/qdsp6/audioreach.c
 +++ b/sound/soc/qcom/qdsp6/audioreach.c
-@@ -1464,6 +1464,35 @@ static int audioreach_speaker_protection(struct q6apm_graph *graph,
+@@ -1470,6 +1470,35 @@ static int audioreach_speaker_protection(struct q6apm_graph *graph,
  					 operation_mode);
  }
  
@@ -1819,7 +1814,7 @@ index 9e45634cafbc..75995426b9f6 100644
  static int audioreach_speaker_protection_vi(struct q6apm_graph *graph,
  					    const struct audioreach_module *module,
  					    const struct audioreach_module_config *mcfg)
-@@ -1474,8 +1503,9 @@ static int audioreach_speaker_protection_vi(struct q6apm_graph *graph,
+@@ -1480,8 +1509,9 @@ static int audioreach_speaker_protection_vi(struct q6apm_graph *graph,
  	struct apm_module_sp_vi_ex_mode_cfg *ex_cfg;
  	int op_sz, cm_sz, ex_sz;
  	struct apm_module_param_data *param_data;
@@ -1830,7 +1825,7 @@ index 9e45634cafbc..75995426b9f6 100644
  	void *p;
  
  	if (num_channels > 2) {
-@@ -1483,9 +1513,20 @@ static int audioreach_speaker_protection_vi(struct q6apm_graph *graph,
+@@ -1489,9 +1519,20 @@ static int audioreach_speaker_protection_vi(struct q6apm_graph *graph,
  		return -EINVAL;
  	}
  
@@ -1853,7 +1848,7 @@ index 9e45634cafbc..75995426b9f6 100644
  	ex_sz = APM_SP_VI_EX_MODE_CFG_PSIZE;
  
  	payload_size = op_sz + cm_sz + ex_sz;
-@@ -1503,8 +1544,9 @@ static int audioreach_speaker_protection_vi(struct q6apm_graph *graph,
+@@ -1509,8 +1550,9 @@ static int audioreach_speaker_protection_vi(struct q6apm_graph *graph,
  	param_data->param_id = PARAM_ID_SP_VI_OP_MODE_CFG;
  	param_data->param_size = op_sz - APM_MODULE_PARAM_DATA_SIZE;
  
@@ -1865,7 +1860,7 @@ index 9e45634cafbc..75995426b9f6 100644
  	p += op_sz;
  
  	cm_cfg = p;
-@@ -1514,20 +1556,15 @@ static int audioreach_speaker_protection_vi(struct q6apm_graph *graph,
+@@ -1520,20 +1562,15 @@ static int audioreach_speaker_protection_vi(struct q6apm_graph *graph,
  	param_data->param_id = PARAM_ID_SP_VI_CHANNEL_MAP_CFG;
  	param_data->param_size = cm_sz - APM_MODULE_PARAM_DATA_SIZE;
  
@@ -1892,7 +1887,7 @@ index 9e45634cafbc..75995426b9f6 100644
  	}
  
  	p += cm_sz;
-@@ -1601,7 +1638,7 @@ int audioreach_set_media_format(struct q6apm_graph *graph,
+@@ -1607,7 +1644,7 @@ int audioreach_set_media_format(struct q6apm_graph *graph,
  		break;
  	case MODULE_ID_SPEAKER_PROTECTION:
  		rc = audioreach_speaker_protection(graph, module,
@@ -1901,7 +1896,7 @@ index 9e45634cafbc..75995426b9f6 100644
  		if (!rc)
  			rc = audioreach_module_enable(graph, module, true);
  
-@@ -1610,6 +1647,7 @@ int audioreach_set_media_format(struct q6apm_graph *graph,
+@@ -1616,6 +1653,7 @@ int audioreach_set_media_format(struct q6apm_graph *graph,
  		rc = audioreach_speaker_protection_vi(graph, module, cfg);
  		if (!rc)
  			rc = audioreach_module_enable(graph, module, true);
@@ -2032,7 +2027,7 @@ index 968fb7898aa4..66efb6a10bf9 100644
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
 Date: Fri, 23 Oct 2026 18:14:19 +0100
-Subject: [PATCH 9/23] ASoC: qcom: q6apm-dai: add S32_LE format support
+Subject: [PATCH 9/21] ASoC: qcom: q6apm-dai: add S32_LE format support
 
 The speaker protection VI capture carries one 32-bit V/I word per
 speaker. Add S32_LE to the q6apm-dai formats so it is not converted.
@@ -2045,7 +2040,7 @@ Link: https://lore.kernel.org/r/20261023171433.820092-10-srinivas.kandagatla@oss
  1 file changed, 7 insertions(+), 2 deletions(-)
 
 diff --git a/sound/soc/qcom/qdsp6/q6apm-dai.c b/sound/soc/qcom/qdsp6/q6apm-dai.c
-index dc092ec8a274..46f2cde33413 100644
+index 3dcbaa64f2c0..9a5d6f5c79f7 100644
 --- a/sound/soc/qcom/qdsp6/q6apm-dai.c
 +++ b/sound/soc/qcom/qdsp6/q6apm-dai.c
 @@ -202,7 +202,8 @@ static const struct snd_pcm_hardware q6apm_dai_hardware_capture = {
@@ -2081,7 +2076,7 @@ index dc092ec8a274..46f2cde33413 100644
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
 Date: Fri, 23 Oct 2026 18:14:20 +0100
-Subject: [PATCH 10/23] ASoC: qcom: audioreach: support up to four speakers in VI
+Subject: [PATCH 10/21] ASoC: qcom: audioreach: support up to four speakers in VI
  feedback
 
 audioreach_speaker_protection_vi() rejects more than two channels,
@@ -2099,10 +2094,10 @@ Link: https://lore.kernel.org/r/20261023171433.820092-11-srinivas.kandagatla@oss
  2 files changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
-index 75995426b9f6..24198cde8158 100644
+index 570aadb76994..dadb20556ced 100644
 --- a/sound/soc/qcom/qdsp6/audioreach.c
 +++ b/sound/soc/qcom/qdsp6/audioreach.c
-@@ -1508,7 +1508,7 @@ static int audioreach_speaker_protection_vi(struct q6apm_graph *graph,
+@@ -1514,7 +1514,7 @@ static int audioreach_speaker_protection_vi(struct q6apm_graph *graph,
  	u32 num_speakers;
  	void *p;
  
@@ -2127,7 +2122,7 @@ index 4744d3117010..c8c7fa4f6f70 100644
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
 Date: Fri, 23 Oct 2026 18:14:21 +0100
-Subject: [PATCH 11/23] ASoC: qcom: audioreach: cache VI calibration results per
+Subject: [PATCH 11/21] ASoC: qcom: audioreach: cache VI calibration results per
  speaker
 
 The VI module reports EVENT_ID_VI_PER_SPKR_CALIBRATION every frame for
@@ -2150,7 +2145,7 @@ Link: https://lore.kernel.org/r/20261023171433.820092-12-srinivas.kandagatla@oss
  3 files changed, 162 insertions(+), 43 deletions(-)
 
 diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
-index 24198cde8158..eb317b704b54 100644
+index dadb20556ced..38e51675fc0f 100644
 --- a/sound/soc/qcom/qdsp6/audioreach.c
 +++ b/sound/soc/qcom/qdsp6/audioreach.c
 @@ -2,6 +2,7 @@
@@ -2185,7 +2180,7 @@ index 24198cde8158..eb317b704b54 100644
  /* SubGraph Config */
  struct apm_sub_graph_data {
  	struct apm_sub_graph_cfg sub_graph_cfg;
-@@ -1456,6 +1474,106 @@ static int audioreach_gain_set(struct q6apm_graph *graph,
+@@ -1462,6 +1480,106 @@ static int audioreach_gain_set(struct q6apm_graph *graph,
  	return q6apm_send_cmd_sync(graph->apm, pkt, 0);
  }
  
@@ -2292,7 +2287,7 @@ index 24198cde8158..eb317b704b54 100644
  static int audioreach_speaker_protection(struct q6apm_graph *graph,
  					 const struct audioreach_module *module,
  					 uint32_t operation_mode)
-@@ -1493,6 +1611,15 @@ static int audioreach_register_events(struct q6apm_graph *graph,
+@@ -1499,6 +1617,15 @@ static int audioreach_register_events(struct q6apm_graph *graph,
  	return rc;
  }
  
@@ -2308,7 +2303,7 @@ index 24198cde8158..eb317b704b54 100644
  static int audioreach_speaker_protection_vi(struct q6apm_graph *graph,
  					    const struct audioreach_module *module,
  					    const struct audioreach_module_config *mcfg)
-@@ -1520,6 +1647,8 @@ static int audioreach_speaker_protection_vi(struct q6apm_graph *graph,
+@@ -1526,6 +1653,8 @@ static int audioreach_speaker_protection_vi(struct q6apm_graph *graph,
  		return -EINVAL;
  	}
  
@@ -2438,7 +2433,7 @@ index 66efb6a10bf9..c410e2f6e6a3 100644
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
 Date: Fri, 23 Oct 2026 18:14:22 +0100
-Subject: [PATCH 12/23] ASoC: qcom: audioreach: make the speaker protection operation
+Subject: [PATCH 12/21] ASoC: qcom: audioreach: make the speaker protection operation
  mode configurable
 
 Add a speaker protection operation mode, Normal or Calibration, and use
@@ -2454,7 +2449,7 @@ Link: https://lore.kernel.org/r/20261023171433.820092-13-srinivas.kandagatla@oss
  2 files changed, 25 insertions(+), 10 deletions(-)
 
 diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
-index eb317b704b54..7c15c91888b7 100644
+index 38e51675fc0f..7f5e091f85b3 100644
 --- a/sound/soc/qcom/qdsp6/audioreach.c
 +++ b/sound/soc/qcom/qdsp6/audioreach.c
 @@ -13,6 +13,8 @@
@@ -2466,7 +2461,7 @@ index eb317b704b54..7c15c91888b7 100644
  enum sp_vi_cali_state {
  	SP_VI_CALI_IDLE,	/* Not calibrating */
  	SP_VI_CALI_RUNNING,	/* Events arriving, none decisive yet */
-@@ -1474,6 +1476,16 @@ static int audioreach_gain_set(struct q6apm_graph *graph,
+@@ -1480,6 +1482,16 @@ static int audioreach_gain_set(struct q6apm_graph *graph,
  	return q6apm_send_cmd_sync(graph->apm, pkt, 0);
  }
  
@@ -2483,7 +2478,7 @@ index eb317b704b54..7c15c91888b7 100644
  static bool sp_vi_cali_state_is_failure(u32 state)
  {
  	return state == VI_CALIBRATION_STATE_FAILED ||
-@@ -1575,11 +1587,10 @@ void audioreach_vi_calibration_event(struct device *dev,
+@@ -1581,11 +1593,10 @@ void audioreach_vi_calibration_event(struct device *dev,
  }
  
  static int audioreach_speaker_protection(struct q6apm_graph *graph,
@@ -2497,7 +2492,7 @@ index eb317b704b54..7c15c91888b7 100644
  }
  
  static int audioreach_register_events(struct q6apm_graph *graph,
-@@ -1624,6 +1635,7 @@ static int audioreach_speaker_protection_vi(struct q6apm_graph *graph,
+@@ -1630,6 +1641,7 @@ static int audioreach_speaker_protection_vi(struct q6apm_graph *graph,
  					    const struct audioreach_module *module,
  					    const struct audioreach_module_config *mcfg)
  {
@@ -2505,7 +2500,7 @@ index eb317b704b54..7c15c91888b7 100644
  	u32 num_channels = mcfg->num_channels;
  	struct apm_module_sp_vi_op_mode_cfg *op_cfg;
  	struct apm_module_sp_vi_channel_map_cfg *cm_cfg;
-@@ -1647,11 +1659,13 @@ static int audioreach_speaker_protection_vi(struct q6apm_graph *graph,
+@@ -1653,11 +1665,13 @@ static int audioreach_speaker_protection_vi(struct q6apm_graph *graph,
  		return -EINVAL;
  	}
  
@@ -2523,7 +2518,7 @@ index eb317b704b54..7c15c91888b7 100644
  
  	op_sz = APM_SP_VI_OP_MODE_CFG_PSIZE(num_speakers);
  	/* Channel mapping for Isense and Vsense, thus twice number of speakers. */
-@@ -1675,7 +1689,7 @@ static int audioreach_speaker_protection_vi(struct q6apm_graph *graph,
+@@ -1681,7 +1695,7 @@ static int audioreach_speaker_protection_vi(struct q6apm_graph *graph,
  
  	/* The DSP calls this field num_speakers for the VI module */
  	op_cfg->cfg.num_channels = num_speakers;
@@ -2532,7 +2527,7 @@ index eb317b704b54..7c15c91888b7 100644
  	p += op_sz;
  
  	cm_cfg = p;
-@@ -1766,8 +1780,7 @@ int audioreach_set_media_format(struct q6apm_graph *graph,
+@@ -1772,8 +1786,7 @@ int audioreach_set_media_format(struct q6apm_graph *graph,
  		rc = audioreach_gapless_set_media_format(graph, module, cfg);
  		break;
  	case MODULE_ID_SPEAKER_PROTECTION:
@@ -2558,7 +2553,7 @@ index 232faba6d83f..e30603674e37 100644
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
 Date: Fri, 23 Oct 2026 18:14:23 +0100
-Subject: [PATCH 13/23] ASoC: qcom: audioreach: send cached R0/T0 to the VI module in
+Subject: [PATCH 13/21] ASoC: qcom: audioreach: send cached R0/T0 to the VI module in
  normal mode
 
 In normal mode the VI module needs each speaker's calibrated resistance
@@ -2578,7 +2573,7 @@ Link: https://lore.kernel.org/r/20261023171433.820092-14-srinivas.kandagatla@oss
  2 files changed, 191 insertions(+)
 
 diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
-index 7c15c91888b7..8706471e2a43 100644
+index 7f5e091f85b3..6026b346c880 100644
 --- a/sound/soc/qcom/qdsp6/audioreach.c
 +++ b/sound/soc/qcom/qdsp6/audioreach.c
 @@ -32,6 +32,15 @@ struct sp_vi_r0_result {
@@ -2613,7 +2608,7 @@ index 7c15c91888b7..8706471e2a43 100644
  static void *__audioreach_alloc_pkt(int payload_size, uint32_t opcode, uint32_t token,
  				    uint32_t src_port, uint32_t dest_port, bool has_cmd_hdr)
  {
-@@ -1527,6 +1545,86 @@ static int sp_vi_q24_to_int_frac(s32 val, int *frac)
+@@ -1533,6 +1551,86 @@ static int sp_vi_q24_to_int_frac(s32 val, int *frac)
  	return val >> 24;
  }
  
@@ -2700,7 +2695,7 @@ index 7c15c91888b7..8706471e2a43 100644
  void audioreach_vi_calibration_event(struct device *dev,
  				     const struct event_id_vi_per_spkr_calibration *cali,
  				     u32 num_ch)
-@@ -1583,6 +1681,14 @@ void audioreach_vi_calibration_event(struct device *dev,
+@@ -1589,6 +1687,14 @@ void audioreach_vi_calibration_event(struct device *dev,
  			 i, r0_int, r0_frac, sp_vi_r0.r0_cali_q24[i]);
  	}
  
@@ -2715,7 +2710,7 @@ index 7c15c91888b7..8706471e2a43 100644
  	dev_info(dev, "VI calibration complete: %s\n", success ? "success" : "failed");
  }
  
-@@ -1725,6 +1831,70 @@ static int audioreach_speaker_protection_vi(struct q6apm_graph *graph,
+@@ -1731,6 +1837,70 @@ static int audioreach_speaker_protection_vi(struct q6apm_graph *graph,
  
  	kfree(pkt);
  
@@ -2828,7 +2823,7 @@ index e30603674e37..67a9d3c66fd4 100644
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
 Date: Fri, 23 Oct 2026 18:14:24 +0100
-Subject: [PATCH 14/23] ASoC: qcom: audioreach: send static cfg blobs to speaker
+Subject: [PATCH 14/21] ASoC: qcom: audioreach: send static cfg blobs to speaker
  protection modules
 
 The speaker protection modules need tuning parameters from the topology
@@ -2848,10 +2843,10 @@ Link: https://lore.kernel.org/r/20261023171433.820092-15-srinivas.kandagatla@oss
  1 file changed, 139 insertions(+)
 
 diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
-index 8706471e2a43..089cc9dd76fc 100644
+index 6026b346c880..034d8d9a1913 100644
 --- a/sound/soc/qcom/qdsp6/audioreach.c
 +++ b/sound/soc/qcom/qdsp6/audioreach.c
-@@ -1898,6 +1898,141 @@ static int audioreach_speaker_protection_vi(struct q6apm_graph *graph,
+@@ -1904,6 +1904,141 @@ static int audioreach_speaker_protection_vi(struct q6apm_graph *graph,
  	return rc;
  }
  
@@ -2993,7 +2988,7 @@ index 8706471e2a43..089cc9dd76fc 100644
  int audioreach_set_media_format(struct q6apm_graph *graph,
  				const struct audioreach_module *module,
  				const struct audioreach_module_config *cfg)
-@@ -1951,12 +2086,16 @@ int audioreach_set_media_format(struct q6apm_graph *graph,
+@@ -1957,12 +2092,16 @@ int audioreach_set_media_format(struct q6apm_graph *graph,
  		break;
  	case MODULE_ID_SPEAKER_PROTECTION:
  		rc = audioreach_speaker_protection(graph, module);
@@ -3013,7 +3008,7 @@ index 8706471e2a43..089cc9dd76fc 100644
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
 Date: Fri, 23 Oct 2026 18:14:25 +0100
-Subject: [PATCH 15/23] ASoC: qcom: audioreach: add speaker protection mixer controls
+Subject: [PATCH 15/21] ASoC: qcom: audioreach: add speaker protection mixer controls
 
 Add topology mixer controls for the operation mode and the per-speaker
 R0/T0 pairs, so userspace can run a calibration and restore its result.
@@ -3040,10 +3035,10 @@ index 7ab8e11ca5c2..db62dc7f9c8a 100644
  /*
   * %AR_TKN_U32_SUB_GRAPH_INSTANCE_ID:		Sub Graph Instance Id
 diff --git a/sound/soc/qcom/qdsp6/topology.c b/sound/soc/qcom/qdsp6/topology.c
-index 5de7e821e5f4..6316d1ab0675 100644
+index 5dd7f2c51d5c..22e4b54f6ca0 100644
 --- a/sound/soc/qcom/qdsp6/topology.c
 +++ b/sound/soc/qcom/qdsp6/topology.c
-@@ -1463,6 +1463,73 @@ static int audioreach_put_vol_ctrl_audio_mixer(struct snd_kcontrol *kcontrol,
+@@ -1465,6 +1465,73 @@ static int audioreach_put_vol_ctrl_audio_mixer(struct snd_kcontrol *kcontrol,
  	return 1;
  }
  
@@ -3117,7 +3112,7 @@ index 5de7e821e5f4..6316d1ab0675 100644
  static int audioreach_control_load_mix(struct snd_soc_component *scomp,
  				       struct snd_ar_control *scontrol,
  				       struct snd_kcontrol_new *kc,
-@@ -1503,6 +1570,7 @@ static int audioreach_control_load(struct snd_soc_component *scomp, int index,
+@@ -1505,6 +1572,7 @@ static int audioreach_control_load(struct snd_soc_component *scomp, int index,
  {
  	struct snd_ar_control *scontrol;
  	struct soc_mixer_control *sm;
@@ -3125,7 +3120,7 @@ index 5de7e821e5f4..6316d1ab0675 100644
  	struct snd_soc_dobj *dobj;
  	int ret = 0;
  
-@@ -1522,6 +1590,14 @@ static int audioreach_control_load(struct snd_soc_component *scomp, int index,
+@@ -1524,6 +1592,14 @@ static int audioreach_control_load(struct snd_soc_component *scomp, int index,
  		sm = (struct soc_mixer_control *)kc->private_value;
  		dobj = &sm->dobj;
  		break;
@@ -3140,7 +3135,7 @@ index 5de7e821e5f4..6316d1ab0675 100644
  	default:
  		dev_warn(scomp->dev, "control type not supported %d:%d:%d\n",
  			 hdr->ops.get, hdr->ops.put, hdr->ops.info);
-@@ -1548,6 +1624,10 @@ static const struct snd_soc_tplg_kcontrol_ops audioreach_io_ops[] = {
+@@ -1550,6 +1626,10 @@ static const struct snd_soc_tplg_kcontrol_ops audioreach_io_ops[] = {
  		audioreach_put_audio_mixer, snd_soc_info_volsw},
  	{SND_SOC_AR_TPLG_VOL_CTL, audioreach_get_vol_ctrl_audio_mixer,
  		audioreach_put_vol_ctrl_audio_mixer, snd_soc_info_volsw},
@@ -3154,7 +3149,7 @@ index 5de7e821e5f4..6316d1ab0675 100644
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 Date: Fri, 23 Oct 2026 18:14:26 +0100
-Subject: [PATCH 16/23] ASoC: qcom: audioreach: pin SPEAKER_PROTECTION_VI media
+Subject: [PATCH 16/21] ASoC: qcom: audioreach: pin SPEAKER_PROTECTION_VI media
  format
 
 With multi_direction_codecs the speaker protection VI subgraph is
@@ -3171,10 +3166,10 @@ Link: https://lore.kernel.org/r/20261023171433.820092-17-srinivas.kandagatla@oss
  1 file changed, 29 insertions(+)
 
 diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
-index 089cc9dd76fc..d027c763eb25 100644
+index 034d8d9a1913..d92ca74eb8b3 100644
 --- a/sound/soc/qcom/qdsp6/audioreach.c
 +++ b/sound/soc/qcom/qdsp6/audioreach.c
-@@ -2033,12 +2033,41 @@ static int audioreach_speaker_protection_vi_static_cfg(struct q6apm_graph *graph
+@@ -2039,12 +2039,41 @@ static int audioreach_speaker_protection_vi_static_cfg(struct q6apm_graph *graph
  	return audioreach_speaker_protection_send_static_cfg(graph, module, "VI");
  }
  
@@ -3219,7 +3214,7 @@ index 089cc9dd76fc..d027c763eb25 100644
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 Date: Fri, 23 Oct 2026 18:14:27 +0100
-Subject: [PATCH 17/23] ASoC: qcom: audioreach: add live speaker temperature (T0)
+Subject: [PATCH 17/21] ASoC: qcom: audioreach: add live speaker temperature (T0)
  readback
 
 A calibration needs each speaker's die temperature when R0 is measured,
@@ -3241,7 +3236,7 @@ Link: https://lore.kernel.org/r/20261023171433.820092-18-srinivas.kandagatla@oss
  4 files changed, 116 insertions(+), 2 deletions(-)
 
 diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
-index d027c763eb25..f05033cc3f7d 100644
+index d92ca74eb8b3..e3f30cb05820 100644
 --- a/sound/soc/qcom/qdsp6/audioreach.c
 +++ b/sound/soc/qcom/qdsp6/audioreach.c
 @@ -5,6 +5,7 @@
@@ -3266,7 +3261,7 @@ index d027c763eb25..f05033cc3f7d 100644
  /* SubGraph Config */
  struct apm_sub_graph_data {
  	struct apm_sub_graph_cfg sub_graph_cfg;
-@@ -1564,6 +1572,50 @@ void audioreach_get_sp_vi_r0t0(long *vals, unsigned int count)
+@@ -1570,6 +1578,50 @@ void audioreach_get_sp_vi_r0t0(long *vals, unsigned int count)
  	}
  }
  
@@ -3317,7 +3312,7 @@ index d027c763eb25..f05033cc3f7d 100644
  int audioreach_set_sp_vi_r0t0(struct device *dev, const long *vals, unsigned int count)
  {
  	struct sp_vi_r0t0_cfg new = {};
-@@ -1629,6 +1681,7 @@ void audioreach_vi_calibration_event(struct device *dev,
+@@ -1635,6 +1687,7 @@ void audioreach_vi_calibration_event(struct device *dev,
  				     const struct event_id_vi_per_spkr_calibration *cali,
  				     u32 num_ch)
  {
@@ -3325,7 +3320,7 @@ index d027c763eb25..f05033cc3f7d 100644
  	bool decisive = true;
  	bool success = true;
  	unsigned int i;
-@@ -1681,12 +1734,20 @@ void audioreach_vi_calibration_event(struct device *dev,
+@@ -1687,12 +1740,20 @@ void audioreach_vi_calibration_event(struct device *dev,
  			 i, r0_int, r0_frac, sp_vi_r0.r0_cali_q24[i]);
  	}
  
@@ -3372,7 +3367,7 @@ index 67a9d3c66fd4..7345b6d15f58 100644
  				     const struct event_id_vi_per_spkr_calibration *cali,
  				     u32 num_ch);
 diff --git a/sound/soc/qcom/qdsp6/q6apm-dai.c b/sound/soc/qcom/qdsp6/q6apm-dai.c
-index 46f2cde33413..56c4c1009cf3 100644
+index 9a5d6f5c79f7..acf41f429c43 100644
 --- a/sound/soc/qcom/qdsp6/q6apm-dai.c
 +++ b/sound/soc/qcom/qdsp6/q6apm-dai.c
 @@ -20,6 +20,7 @@
@@ -3383,7 +3378,7 @@ index 46f2cde33413..56c4c1009cf3 100644
  #include "q6apm.h"
  
  #define DRV_NAME "q6apm-dai"
-@@ -1173,8 +1174,14 @@ static const struct snd_compress_ops q6apm_dai_compress_ops = {
+@@ -1176,8 +1177,14 @@ static const struct snd_compress_ops q6apm_dai_compress_ops = {
  	.copy		= q6apm_compr_copy,
  };
  
@@ -3399,10 +3394,10 @@ index 46f2cde33413..56c4c1009cf3 100644
  	.close		= q6apm_dai_close,
  	.prepare	= q6apm_dai_prepare,
 diff --git a/sound/soc/qcom/qdsp6/topology.c b/sound/soc/qcom/qdsp6/topology.c
-index 6316d1ab0675..8bc681a633d8 100644
+index 22e4b54f6ca0..f5886e7c5ce2 100644
 --- a/sound/soc/qcom/qdsp6/topology.c
 +++ b/sound/soc/qcom/qdsp6/topology.c
-@@ -1530,6 +1530,47 @@ static int audioreach_put_sp_r0t0(struct snd_kcontrol *kcontrol,
+@@ -1532,6 +1532,47 @@ static int audioreach_put_sp_r0t0(struct snd_kcontrol *kcontrol,
  	return 1;
  }
  
@@ -3453,7 +3448,7 @@ index 6316d1ab0675..8bc681a633d8 100644
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 Date: Fri, 23 Oct 2026 18:14:28 +0100
-Subject: [PATCH 18/23] ASoC: qcom: audioreach: add speaker protection calibration
+Subject: [PATCH 18/21] ASoC: qcom: audioreach: add speaker protection calibration
  state control
 
 Add a read-only "Speaker Protection Calibration State" control with
@@ -3469,7 +3464,7 @@ Link: https://lore.kernel.org/r/20261023171433.820092-19-srinivas.kandagatla@oss
  4 files changed, 85 insertions(+), 1 deletion(-)
 
 diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
-index f05033cc3f7d..3eba0a9a0372 100644
+index e3f30cb05820..f1b3ea6b3a38 100644
 --- a/sound/soc/qcom/qdsp6/audioreach.c
 +++ b/sound/soc/qcom/qdsp6/audioreach.c
 @@ -21,6 +21,7 @@ enum sp_vi_cali_state {
@@ -3489,7 +3484,7 @@ index f05033cc3f7d..3eba0a9a0372 100644
  };
  
  static struct sp_vi_r0_result sp_vi_r0;
-@@ -1616,6 +1619,21 @@ int audioreach_get_sp_vi_t0(long *vals, unsigned int count)
+@@ -1622,6 +1625,21 @@ int audioreach_get_sp_vi_t0(long *vals, unsigned int count)
  }
  EXPORT_SYMBOL_GPL(audioreach_get_sp_vi_t0);
  
@@ -3511,7 +3506,7 @@ index f05033cc3f7d..3eba0a9a0372 100644
  int audioreach_set_sp_vi_r0t0(struct device *dev, const long *vals, unsigned int count)
  {
  	struct sp_vi_r0t0_cfg new = {};
-@@ -1695,6 +1713,8 @@ void audioreach_vi_calibration_event(struct device *dev,
+@@ -1701,6 +1719,8 @@ void audioreach_vi_calibration_event(struct device *dev,
  	for (i = 0; i < num_ch; i++) {
  		u32 state = cali->cali_param[i].state;
  
@@ -3520,7 +3515,7 @@ index f05033cc3f7d..3eba0a9a0372 100644
  		if (sp_vi_cali_state_is_failure(state))
  			success = false;
  		else if (!sp_vi_cali_state_is_terminal(state))
-@@ -1753,6 +1773,37 @@ void audioreach_vi_calibration_event(struct device *dev,
+@@ -1759,6 +1779,37 @@ void audioreach_vi_calibration_event(struct device *dev,
  	dev_info(dev, "VI calibration complete: %s\n", success ? "success" : "failed");
  }
  
@@ -3620,10 +3615,10 @@ index c410e2f6e6a3..35daf763287c 100644
  EXPORT_SYMBOL_GPL(q6apm_graph_stop);
  
 diff --git a/sound/soc/qcom/qdsp6/topology.c b/sound/soc/qcom/qdsp6/topology.c
-index 8bc681a633d8..75381d9a1435 100644
+index f5886e7c5ce2..ba3fc45c694d 100644
 --- a/sound/soc/qcom/qdsp6/topology.c
 +++ b/sound/soc/qcom/qdsp6/topology.c
-@@ -1551,6 +1551,15 @@ static int audioreach_get_sp_t0(struct snd_kcontrol *kcontrol,
+@@ -1553,6 +1553,15 @@ static int audioreach_get_sp_t0(struct snd_kcontrol *kcontrol,
  	return 0;
  }
  
@@ -3639,7 +3634,7 @@ index 8bc681a633d8..75381d9a1435 100644
  static const struct snd_kcontrol_new audioreach_sp_telemetry_controls[] = {
  	{
  		.iface	= SNDRV_CTL_ELEM_IFACE_MIXER,
-@@ -1560,6 +1569,15 @@ static const struct snd_kcontrol_new audioreach_sp_telemetry_controls[] = {
+@@ -1562,6 +1571,15 @@ static const struct snd_kcontrol_new audioreach_sp_telemetry_controls[] = {
  		.info	= audioreach_info_sp_t0,
  		.get	= audioreach_get_sp_t0,
  	},
@@ -3658,7 +3653,7 @@ index 8bc681a633d8..75381d9a1435 100644
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 Date: Fri, 23 Oct 2026 18:14:29 +0100
-Subject: [PATCH 19/23] ASoC: qcom: audioreach: keep the last VI calibration result
+Subject: [PATCH 19/21] ASoC: qcom: audioreach: keep the last VI calibration result
  until the DSP reports
 
 Preparing a VI graph in calibration mode cleared the previous result
@@ -3676,7 +3671,7 @@ Link: https://lore.kernel.org/r/20261023171433.820092-20-srinivas.kandagatla@oss
  1 file changed, 20 insertions(+), 5 deletions(-)
 
 diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
-index 3eba0a9a0372..e996be54c42e 100644
+index f1b3ea6b3a38..c760ec20b550 100644
 --- a/sound/soc/qcom/qdsp6/audioreach.c
 +++ b/sound/soc/qcom/qdsp6/audioreach.c
 @@ -25,6 +25,8 @@ enum sp_vi_cali_state {
@@ -3688,7 +3683,7 @@ index 3eba0a9a0372..e996be54c42e 100644
  	enum sp_vi_cali_state state;
  	u32 num_ch;
  	s32 r0_cali_q24[MAX_SP_VI_SPEAKERS];
-@@ -1707,9 +1709,16 @@ void audioreach_vi_calibration_event(struct device *dev,
+@@ -1713,9 +1715,16 @@ void audioreach_vi_calibration_event(struct device *dev,
  
  	guard(mutex)(&sp_vi_r0_lock);
  
@@ -3706,7 +3701,7 @@ index 3eba0a9a0372..e996be54c42e 100644
  	for (i = 0; i < num_ch; i++) {
  		u32 state = cali->cali_param[i].state;
  
-@@ -1731,6 +1740,7 @@ void audioreach_vi_calibration_event(struct device *dev,
+@@ -1737,6 +1746,7 @@ void audioreach_vi_calibration_event(struct device *dev,
  	if (!decisive)
  		return;
  
@@ -3714,7 +3709,7 @@ index 3eba0a9a0372..e996be54c42e 100644
  	sp_vi_r0.state = success ? SP_VI_CALI_SUCCESS : SP_VI_CALI_FAILED;
  	sp_vi_r0.num_ch = num_ch;
  
-@@ -1780,7 +1790,13 @@ void audioreach_vi_calibration_abort(struct device *dev)
+@@ -1786,7 +1796,13 @@ void audioreach_vi_calibration_abort(struct device *dev)
  
  	guard(mutex)(&sp_vi_r0_lock);
  
@@ -3729,7 +3724,7 @@ index 3eba0a9a0372..e996be54c42e 100644
  		return;
  
  	sp_vi_r0.state = SP_VI_CALI_ABORTED;
-@@ -1844,9 +1860,8 @@ static void audioreach_arm_vi_calibration(void)
+@@ -1850,9 +1866,8 @@ static void audioreach_arm_vi_calibration(void)
  {
  	guard(mutex)(&sp_vi_r0_lock);
  
@@ -3744,7 +3739,7 @@ index 3eba0a9a0372..e996be54c42e 100644
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 Date: Fri, 23 Oct 2026 18:14:30 +0100
-Subject: [PATCH 20/23] ASoC: qcom: x1e80100: carry WSA VI feedback on the WSA
+Subject: [PATCH 20/21] ASoC: qcom: x1e80100: carry WSA VI feedback on the WSA
  Playback BE link
 
 Speaker protection needs the WSA V/I sense capture running whenever the
@@ -3762,7 +3757,7 @@ Link: https://lore.kernel.org/r/20261023171433.820092-21-srinivas.kandagatla@oss
  1 file changed, 27 insertions(+)
 
 diff --git a/sound/soc/qcom/x1e80100.c b/sound/soc/qcom/x1e80100.c
-index 7eeb32ada7fa..466245dd8644 100644
+index c927672eaede..751e759d2f17 100644
 --- a/sound/soc/qcom/x1e80100.c
 +++ b/sound/soc/qcom/x1e80100.c
 @@ -6,6 +6,7 @@
@@ -3773,8 +3768,8 @@ index 7eeb32ada7fa..466245dd8644 100644
  #include <sound/jack.h>
  #include <sound/soc.h>
  #include <sound/soc-dapm.h>
-@@ -68,6 +69,25 @@ static int x1e80100_snd_init(struct snd_soc_pcm_runtime *rtd)
- 	return qcom_snd_wcd_jack_setup(rtd, &data->jack, &data->jack_setup);
+@@ -85,6 +86,25 @@ static void x1e80100_snd_exit(struct snd_soc_pcm_runtime *rtd)
+ 	data->jack_setup = false;
  }
  
 +/* VI codec DAIs on the WSA playback link run at 8 kHz, S32_LE */
@@ -3799,7 +3794,7 @@ index 7eeb32ada7fa..466245dd8644 100644
  static int x1e80100_be_hw_params_fixup(struct snd_soc_pcm_runtime *rtd,
  				     struct snd_pcm_hw_params *params)
  {
-@@ -175,6 +195,13 @@ static void x1e80100_add_be_ops(struct snd_soc_card *card)
+@@ -193,6 +213,13 @@ static void x1e80100_add_be_ops(struct snd_soc_card *card)
  			link->be_hw_params_fixup = x1e80100_be_hw_params_fixup;
  			link->ops = &x1e80100_be_ops;
  		}
@@ -3816,7 +3811,7 @@ index 7eeb32ada7fa..466245dd8644 100644
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 Date: Fri, 23 Oct 2026 18:14:31 +0100
-Subject: [PATCH 21/23] ASoC: qcom: x1e80100: register WSA speaker thermal zones for
+Subject: [PATCH 21/21] ASoC: qcom: x1e80100: register WSA speaker thermal zones for
  speaker protection
 
 Look up the thermal zone of each WSA884x VI DAI on the WSA Playback
@@ -3828,11 +3823,11 @@ map is cleared when the link is torn down.
 Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
 Link: https://lore.kernel.org/r/20261023171433.820092-22-srinivas.kandagatla@oss.qualcomm.com
 ---
- sound/soc/qcom/x1e80100.c | 54 +++++++++++++++++++++++++++++++++++++++
- 1 file changed, 54 insertions(+)
+ sound/soc/qcom/x1e80100.c | 84 +++++++++++++++++++++++++++++++--------
+ 1 file changed, 67 insertions(+), 17 deletions(-)
 
 diff --git a/sound/soc/qcom/x1e80100.c b/sound/soc/qcom/x1e80100.c
-index 466245dd8644..014f803f6891 100644
+index 751e759d2f17..136e40cbca7d 100644
 --- a/sound/soc/qcom/x1e80100.c
 +++ b/sound/soc/qcom/x1e80100.c
 @@ -5,6 +5,7 @@
@@ -3851,7 +3846,7 @@ index 466245dd8644..014f803f6891 100644
  #include "qdsp6/q6afe.h"
  #include "qdsp6/q6dsp-common.h"
  #include "sdw.h"
-@@ -24,6 +26,55 @@ struct x1e80100_snd_data {
+@@ -24,6 +26,69 @@ struct x1e80100_snd_data {
  	bool jack_setup;
  };
  
@@ -3900,14 +3895,28 @@ index 466245dd8644..014f803f6891 100644
 +
 +static void x1e80100_snd_exit(struct snd_soc_pcm_runtime *rtd)
 +{
-+	if (snd_soc_rtd_to_cpu(rtd, 0)->id == WSA_CODEC_DMA_RX_0)
++	struct x1e80100_snd_data *data = snd_soc_card_get_drvdata(rtd->card);
++	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
++
++	switch (cpu_dai->id) {
++	case WSA_CODEC_DMA_RX_0:
 +		audioreach_sp_register_speaker_map(NULL, 0);
++		break;
++	case DISPLAY_PORT_RX_0:
++	case DISPLAY_PORT_RX_1 ... DISPLAY_PORT_RX_7:
++		return;
++	default:
++		break;
++	}
++
++	qcom_snd_headset_jack_cleanup(rtd);
++	data->jack_setup = false;
 +}
 +
  static int x1e80100_snd_init(struct snd_soc_pcm_runtime *rtd)
  {
  	struct x1e80100_snd_data *data = snd_soc_card_get_drvdata(rtd->card);
-@@ -34,6 +85,8 @@ static int x1e80100_snd_init(struct snd_soc_pcm_runtime *rtd)
+@@ -34,6 +99,8 @@ static int x1e80100_snd_init(struct snd_soc_pcm_runtime *rtd)
  
  	switch (cpu_dai->id) {
  	case WSA_CODEC_DMA_RX_0:
@@ -3916,161 +3925,27 @@ index 466245dd8644..014f803f6891 100644
  	case WSA_CODEC_DMA_RX_1:
  		/*
  		 * Set limit of -3 dB on Digital Volume and 0 dB on PA Volume
-@@ -192,6 +245,7 @@ static void x1e80100_add_be_ops(struct snd_soc_card *card)
- 	for_each_card_prelinks(card, i, link) {
- 		if (link->no_pcm == 1) {
- 			link->init = x1e80100_snd_init;
-+			link->exit = x1e80100_snd_exit;
- 			link->be_hw_params_fixup = x1e80100_be_hw_params_fixup;
- 			link->ops = &x1e80100_be_ops;
- 		}
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
-Date: Fri, 23 Oct 2026 18:14:32 +0100
-Subject: [PATCH 22/23] arm64: dts: qcom: glymur-crd: add WSA speaker protection VI
- feedback
-
-Add the V/I sense DAIs of the four WSA8845 speakers, the SoundWire VI
-ports and the WSA macro VI capture DAIs to the WSA Playback link, for
-speaker protection. The speakers now expose two DAIs, so give them a
-'#sound-dai-cells' of 1 and address the playback DAI explicitly.
-
-Signed-off-by: Ravi Hothi <ravi.hothi@oss.qualcomm.com>
-Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Link: https://lore.kernel.org/r/20261023171433.820092-23-srinivas.kandagatla@oss.qualcomm.com
----
- arch/arm64/boot/dts/qcom/glymur-crd.dtsi | 29 ++++++++++++++++++------
- 1 file changed, 22 insertions(+), 7 deletions(-)
-
-diff --git a/arch/arm64/boot/dts/qcom/glymur-crd.dtsi b/arch/arm64/boot/dts/qcom/glymur-crd.dtsi
-index 58158b51fe29..fddc76f59557 100644
---- a/arch/arm64/boot/dts/qcom/glymur-crd.dtsi
-+++ b/arch/arm64/boot/dts/qcom/glymur-crd.dtsi
-@@ -256,11 +256,26 @@ cpu {
- 				sound-dai = <&q6apmbedai WSA_CODEC_DMA_RX_0>;
- 			};
+@@ -69,23 +136,6 @@ static int x1e80100_snd_init(struct snd_soc_pcm_runtime *rtd)
+ 	return qcom_snd_wcd_jack_setup(rtd, &data->jack, &data->jack_setup);
+ }
  
-+			/*
-+			 * WSA SPKR playback-side codec DAIs plus the WSA
-+			 * speaker-protection VI capture-side DAIs on both
-+			 * WSA (left) and WSA2 (right) buses. One MM1
-+			 * playback open brings up both chains via the
-+			 * machine driver's multi_direction_codecs flag;
-+			 * the SP<->SP_VI control link in the tplg handles
-+			 * the DSP-side pairing.
-+			 */
- 			codec {
--				sound-dai = <&left_woofer>, <&left_tweeter>,
-+				sound-dai = <&left_woofer 0>, <&left_tweeter 0>,
- 					    <&swr0 0>, <&lpass_wsamacro 0>,
--					    <&right_woofer>, <&right_tweeter>,
--					    <&swr3 0>, <&lpass_wsa2macro 0>;
-+					    <&left_woofer 1>, <&left_tweeter 1>,
-+					    <&swr0 12>, <&swr0 13>,
-+					    <&lpass_wsamacro 2>,
-+					    <&right_woofer 0>, <&right_tweeter 0>,
-+					    <&swr3 0>, <&lpass_wsa2macro 0>,
-+					    <&right_woofer 1>, <&right_tweeter 1>,
-+					    <&swr3 12>, <&swr3 13>,
-+					    <&lpass_wsa2macro 2>;
- 			};
- 
- 			platform {
-@@ -923,7 +938,7 @@ left_woofer: speaker@0,0 {
- 		compatible = "sdw20217020400";
- 		reg = <0 0>;
- 		reset-gpios = <&lpass_tlmm 12 GPIO_ACTIVE_LOW>;
--		#sound-dai-cells = <0>;
-+		#sound-dai-cells = <1>;
- 		sound-name-prefix = "WooferLeft";
- 		vdd-1p8-supply = <&vreg_l15b_e0_1p8>;
- 		vdd-io-supply = <&vreg_l18b_e0_1p2>;
-@@ -935,7 +950,7 @@ left_tweeter: speaker@0,1 {
- 		compatible = "sdw20217020400";
- 		reg = <0 1>;
- 		reset-gpios = <&lpass_tlmm 12 GPIO_ACTIVE_LOW>;
--		#sound-dai-cells = <0>;
-+		#sound-dai-cells = <1>;
- 		sound-name-prefix = "TweeterLeft";
- 		vdd-1p8-supply = <&vreg_l15b_e0_1p8>;
- 		vdd-io-supply = <&vreg_l18b_e0_1p2>;
-@@ -951,7 +966,7 @@ right_woofer: speaker@0,0 {
- 		compatible = "sdw20217020400";
- 		reg = <0 0>;
- 		reset-gpios = <&lpass_tlmm 13 GPIO_ACTIVE_LOW>;
--		#sound-dai-cells = <0>;
-+		#sound-dai-cells = <1>;
- 		sound-name-prefix = "WooferRight";
- 		vdd-1p8-supply = <&vreg_l15b_e0_1p8>;
- 		vdd-io-supply = <&vreg_l18b_e0_1p2>;
-@@ -963,7 +978,7 @@ right_tweeter: speaker@0,1 {
- 		compatible = "sdw20217020400";
- 		reg = <0 1>;
- 		reset-gpios = <&lpass_tlmm 13 GPIO_ACTIVE_LOW>;
--		#sound-dai-cells = <0>;
-+		#sound-dai-cells = <1>;
- 		sound-name-prefix = "TweeterRight";
- 		vdd-1p8-supply = <&vreg_l15b_e0_1p8>;
- 		vdd-io-supply = <&vreg_l18b_e0_1p2>;
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Date: Fri, 23 Oct 2026 18:14:33 +0100
-Subject: [PATCH 23/23] arm64: dts: qcom: mahua-t14s: add WSA speaker protection VI
- feedback
-
-Add the V/I sense DAIs of the two WSA8845 speakers, the SoundWire VI
-ports and the WSA macro VI capture DAI to the WSA Playback link, for
-speaker protection. The speakers now expose two DAIs, so give them a
-'#sound-dai-cells' of 1 and address the playback DAI explicitly.
-
-Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Link: https://lore.kernel.org/r/20261023171433.820092-24-srinivas.kandagatla@oss.qualcomm.com
----
- .../mahua-lenovo-thinkpad-t14s-gen7-lcd.dts   | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
-
-diff --git a/arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dts b/arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dts
-index 26d6d8285e04..d6a921b3c713 100644
---- a/arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dts
-+++ b/arch/arm64/boot/dts/qcom/mahua-lenovo-thinkpad-t14s-gen7-lcd.dts
-@@ -268,9 +268,20 @@ cpu {
- 				sound-dai = <&q6apmbedai WSA_CODEC_DMA_RX_0>;
- 			};
- 
-+			/*
-+			 * WSA SPKR playback-side codec DAIs plus the WSA
-+			 * speaker-protection VI capture-side DAIs. One MM1
-+			 * playback open brings up both chains via the
-+			 * machine driver's multi_direction_codecs flag;
-+			 * the SP<->SP_VI control link in the tplg handles
-+			 * the DSP-side pairing.
-+			 */
- 			codec {
--				sound-dai = <&left_spkr>, <&right_spkr>,
--					    <&swr0 0>, <&lpass_wsamacro 0>;
-+				sound-dai = <&left_spkr 0>, <&right_spkr 0>,
-+					    <&swr0 0>, <&lpass_wsamacro 0>,
-+					    <&left_spkr 1>, <&right_spkr 1>,
-+					    <&swr0 12>, <&swr0 13>,
-+					    <&lpass_wsamacro 2>;
- 			};
- 
- 			platform {
-@@ -928,7 +939,7 @@ left_spkr: speaker@0,0 {
- 		compatible = "sdw20217020400";
- 		reg = <0 0>;
- 		reset-gpios = <&lpass_tlmm 12 GPIO_ACTIVE_LOW>;
--		#sound-dai-cells = <0>;
-+		#sound-dai-cells = <1>;
- 		sound-name-prefix = "SpkrLeft";
- 		vdd-1p8-supply = <&vreg_l15b_e0_1p8>;
- 		vdd-io-supply = <&vreg_l18b_e0_1p2>;
-@@ -940,7 +951,7 @@ right_spkr: speaker@0,1 {
- 		compatible = "sdw20217020400";
- 		reg = <0 1>;
- 		reset-gpios = <&lpass_tlmm 12 GPIO_ACTIVE_LOW>;
--		#sound-dai-cells = <0>;
-+		#sound-dai-cells = <1>;
- 		sound-name-prefix = "SpkrRight";
- 		vdd-1p8-supply = <&vreg_l15b_e0_1p8>;
- 		vdd-io-supply = <&vreg_l18b_e0_1p2>;
+-static void x1e80100_snd_exit(struct snd_soc_pcm_runtime *rtd)
+-{
+-	struct x1e80100_snd_data *data = snd_soc_card_get_drvdata(rtd->card);
+-	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
+-
+-	switch (cpu_dai->id) {
+-	case DISPLAY_PORT_RX_0:
+-	case DISPLAY_PORT_RX_1 ... DISPLAY_PORT_RX_7:
+-		return;
+-	default:
+-		break;
+-	}
+-
+-	qcom_snd_headset_jack_cleanup(rtd);
+-	data->jack_setup = false;
+-}
+-
+ /* VI codec DAIs on the WSA playback link run at 8 kHz, S32_LE */
+ static int x1e80100_wsa_vi_params_fixup(struct snd_soc_pcm_runtime *rtd,
+ 					struct snd_pcm_hw_params *params,

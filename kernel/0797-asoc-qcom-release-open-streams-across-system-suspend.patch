@@ -48,7 +48,7 @@ Assisted-by: Claude:claude-opus-5-5
  3 files changed, 103 insertions(+), 4 deletions(-)
 
 diff --git a/sound/soc/qcom/qdsp6/q6apm-dai.c b/sound/soc/qcom/qdsp6/q6apm-dai.c
-index 032dfbab09aa..0fbb12f7fbbf 100644
+index 2470c8c58c18..33e4200b925c 100644
 --- a/sound/soc/qcom/qdsp6/q6apm-dai.c
 +++ b/sound/soc/qcom/qdsp6/q6apm-dai.c
 @@ -200,7 +200,7 @@ static void q6apm_dai_reserved_mem_release(void *data)
@@ -92,7 +92,7 @@ index 032dfbab09aa..0fbb12f7fbbf 100644
  	if (prtd->graph && prtd->state) {
  		/* clear the previous setup if any  */
  		q6apm_graph_stop(prtd->graph);
-@@ -1246,6 +1253,70 @@ static int q6apm_dai_component_probe(struct snd_soc_component *component)
+@@ -1249,6 +1256,70 @@ static int q6apm_dai_component_probe(struct snd_soc_component *component)
  	return audioreach_add_sp_telemetry_controls(component);
  }
  
@@ -163,7 +163,7 @@ index 032dfbab09aa..0fbb12f7fbbf 100644
  static const struct snd_soc_component_driver q6apm_fe_dai_component = {
  	.name		= DRV_NAME,
  	.probe		= q6apm_dai_component_probe,
-@@ -1425,6 +1496,7 @@ static struct platform_driver q6apm_dai_platform_driver = {
+@@ -1428,6 +1499,7 @@ static struct platform_driver q6apm_dai_platform_driver = {
  	.driver = {
  		.name = "q6apm-dai",
  		.of_match_table = of_match_ptr(q6apm_dai_device_id),
@@ -261,10 +261,10 @@ Assisted-by: Claude:claude-opus-5-5
  1 file changed, 46 insertions(+)
 
 diff --git a/sound/soc/qcom/x1e80100.c b/sound/soc/qcom/x1e80100.c
-index 62e1016cd9bf..0669dcec09da 100644
+index fb9a764cb326..9bd57e551c62 100644
 --- a/sound/soc/qcom/x1e80100.c
 +++ b/sound/soc/qcom/x1e80100.c
-@@ -704,6 +704,47 @@ static int x1e80100_snd_hw_free(struct snd_pcm_substream *substream)
+@@ -715,6 +715,47 @@ static int x1e80100_snd_hw_free(struct snd_pcm_substream *substream)
  	return qcom_snd_sdw_hw_free(substream, &data->stream_prepared[cpu_dai->id]);
  }
  
@@ -312,7 +312,7 @@ index 62e1016cd9bf..0669dcec09da 100644
  static const struct snd_soc_ops x1e80100_be_ops = {
  	.startup = qcom_snd_sdw_startup,
  	.shutdown = qcom_snd_sdw_shutdown,
-@@ -730,6 +771,9 @@ static void x1e80100_add_be_ops(struct snd_soc_card *card)
+@@ -741,6 +782,9 @@ static void x1e80100_add_be_ops(struct snd_soc_card *card)
  			link->multi_direction_params_fixup =
  				x1e80100_wsa_vi_params_fixup;
  		}
@@ -322,7 +322,7 @@ index 62e1016cd9bf..0669dcec09da 100644
  	}
  }
  
-@@ -761,6 +805,7 @@ static int x1e80100_platform_probe(struct platform_device *pdev)
+@@ -772,6 +816,7 @@ static int x1e80100_platform_probe(struct platform_device *pdev)
  	card->driver_name = of_device_get_match_data(dev);
  	x1e80100_add_be_ops(card);
  	card->late_probe = x1e80100_snd_late_probe;
@@ -330,7 +330,7 @@ index 62e1016cd9bf..0669dcec09da 100644
  	audioreach_sp_set_required(of_property_read_bool(dev->of_node,
  							 "qcom,speaker-protection-required"));
  	if (of_property_read_bool(dev->of_node, "qcom,uefi-speaker-calibration")) {
-@@ -789,6 +834,7 @@ static struct platform_driver snd_x1e80100_driver = {
+@@ -800,6 +845,7 @@ static struct platform_driver snd_x1e80100_driver = {
  	.driver = {
  		.name = "snd-x1e80100",
  		.of_match_table = snd_x1e80100_dt_match,

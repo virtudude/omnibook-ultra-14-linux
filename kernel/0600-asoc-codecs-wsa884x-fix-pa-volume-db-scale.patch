@@ -43,10 +43,10 @@ index c8d3c353ec34..b1260674b62c 100644
  static const struct snd_kcontrol_new wsa884x_snd_controls[] = {
  	SOC_SINGLE_RANGE_TLV("PA Volume", WSA884X_DRE_CTL_1,
 diff --git a/sound/soc/qcom/x1e80100.c b/sound/soc/qcom/x1e80100.c
-index 014f803f6891..7a54f6d49f00 100644
+index 136e40cbca7d..d4b09978509f 100644
 --- a/sound/soc/qcom/x1e80100.c
 +++ b/sound/soc/qcom/x1e80100.c
-@@ -89,8 +89,9 @@ static int x1e80100_snd_init(struct snd_soc_pcm_runtime *rtd)
+@@ -103,8 +103,9 @@ static int x1e80100_snd_init(struct snd_soc_pcm_runtime *rtd)
  		fallthrough;
  	case WSA_CODEC_DMA_RX_1:
  		/*

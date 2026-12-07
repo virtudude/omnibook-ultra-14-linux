@@ -741,7 +741,7 @@ Signed-off-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
  8 files changed, 115 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/net/wireless/ath/ath12k/core.c b/drivers/net/wireless/ath/ath12k/core.c
-index 25987bc58556..745488900739 100644
+index 353fb9c5a69d..1bd26e82a6ec 100644
 --- a/drivers/net/wireless/ath/ath12k/core.c
 +++ b/drivers/net/wireless/ath/ath12k/core.c
 @@ -1562,6 +1562,7 @@ static void ath12k_core_pre_reconfigure_recovery(struct ath12k_base *ab)

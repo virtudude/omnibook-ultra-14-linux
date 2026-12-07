@@ -18,7 +18,7 @@ Signed-off-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
  1 file changed, 14 insertions(+), 8 deletions(-)
 
 diff --git a/arch/arm64/boot/dts/qcom/glymur.dtsi b/arch/arm64/boot/dts/qcom/glymur.dtsi
-index 65a398c0a992..3b5da3197235 100644
+index b389f953f97f..d86dcc15532c 100644
 --- a/arch/arm64/boot/dts/qcom/glymur.dtsi
 +++ b/arch/arm64/boot/dts/qcom/glymur.dtsi
 @@ -4961,11 +4961,13 @@ usb_0: usb@a600000 {

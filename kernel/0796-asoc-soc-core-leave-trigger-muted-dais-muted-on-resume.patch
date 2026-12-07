@@ -18,10 +18,10 @@ Assisted-by: Claude:claude-opus-5-5
  1 file changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/sound/soc/soc-core.c b/sound/soc/soc-core.c
-index eb878528fd2c..2ee43f57c459 100644
+index e4cc7cec098e..bc14786f1a4e 100644
 --- a/sound/soc/soc-core.c
 +++ b/sound/soc/soc-core.c
-@@ -483,8 +483,11 @@ static void soc_playback_digital_mute(struct snd_soc_card *card, int mute)
+@@ -487,8 +487,11 @@ static void soc_playback_digital_mute(struct snd_soc_card *card, int mute)
  			continue;
  
  		for_each_rtd_dais(rtd, i, dai) {

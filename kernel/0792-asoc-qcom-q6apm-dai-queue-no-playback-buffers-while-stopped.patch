@@ -26,7 +26,7 @@ Assisted-by: Claude:claude-opus-5-5
  1 file changed, 21 insertions(+), 1 deletion(-)
 
 diff --git a/sound/soc/qcom/qdsp6/q6apm-dai.c b/sound/soc/qcom/qdsp6/q6apm-dai.c
-index 725b0ac0c3e4..032dfbab09aa 100644
+index 12fe4ac58796..2470c8c58c18 100644
 --- a/sound/soc/qcom/qdsp6/q6apm-dai.c
 +++ b/sound/soc/qcom/qdsp6/q6apm-dai.c
 @@ -398,6 +398,7 @@ static int q6apm_dai_prepare(struct snd_soc_component *component,

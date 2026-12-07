@@ -16,7 +16,7 @@ Assisted-by: Claude:claude-opus-5-5
  1 file changed, 6 insertions(+)
 
 diff --git a/sound/soc/qcom/qdsp6/topology.c b/sound/soc/qcom/qdsp6/topology.c
-index 75381d9a1435..38e8cb99689a 100644
+index ba3fc45c694d..64bfb25c885c 100644
 --- a/sound/soc/qcom/qdsp6/topology.c
 +++ b/sound/soc/qcom/qdsp6/topology.c
 @@ -709,6 +709,12 @@ static struct audioreach_module *audioreach_parse_common_tokens(struct q6apm *ap

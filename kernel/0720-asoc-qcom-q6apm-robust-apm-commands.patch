@@ -437,10 +437,10 @@ index 03d7ed566352..7b907fa4206f 100644
  #define APM_CMD_RSP_GET_CFG			0x02001000
  #define APM_CMD_CLOSE_ALL			0x01001013
 diff --git a/sound/soc/qcom/qdsp6/q6apm-dai.c b/sound/soc/qcom/qdsp6/q6apm-dai.c
-index 56c4c1009cf3..523b2395e3f0 100644
+index acf41f429c43..a4af5ea8e617 100644
 --- a/sound/soc/qcom/qdsp6/q6apm-dai.c
 +++ b/sound/soc/qcom/qdsp6/q6apm-dai.c
-@@ -1196,6 +1196,11 @@ static const struct snd_soc_component_driver q6apm_fe_dai_component = {
+@@ -1199,6 +1199,11 @@ static const struct snd_soc_component_driver q6apm_fe_dai_component = {
  	.remove_order   = SND_SOC_COMP_ORDER_EARLY,
  };
  
@@ -452,7 +452,7 @@ index 56c4c1009cf3..523b2395e3f0 100644
  static int q6apm_dai_probe(struct platform_device *pdev)
  {
  	struct device *dev = &pdev->dev;
-@@ -1328,6 +1333,16 @@ static int q6apm_dai_probe(struct platform_device *pdev)
+@@ -1331,6 +1336,16 @@ static int q6apm_dai_probe(struct platform_device *pdev)
  
  	dev_set_drvdata(dev, pdata);
  
@@ -797,10 +797,10 @@ Assisted-by: Claude:claude-opus-5-5
  3 files changed, 267 insertions(+), 45 deletions(-)
 
 diff --git a/sound/soc/qcom/qdsp6/q6apm-dai.c b/sound/soc/qcom/qdsp6/q6apm-dai.c
-index 523b2395e3f0..f53698e3d1f3 100644
+index a4af5ea8e617..df9da0753444 100644
 --- a/sound/soc/qcom/qdsp6/q6apm-dai.c
 +++ b/sound/soc/qcom/qdsp6/q6apm-dai.c
-@@ -1358,6 +1358,8 @@ static struct platform_driver q6apm_dai_platform_driver = {
+@@ -1361,6 +1361,8 @@ static struct platform_driver q6apm_dai_platform_driver = {
  	.driver = {
  		.name = "q6apm-dai",
  		.of_match_table = of_match_ptr(q6apm_dai_device_id),
@@ -1328,7 +1328,7 @@ Assisted-by: Claude:claude-opus-5-5
  4 files changed, 485 insertions(+), 73 deletions(-)
 
 diff --git a/sound/soc/qcom/qdsp6/q6apm-dai.c b/sound/soc/qcom/qdsp6/q6apm-dai.c
-index f53698e3d1f3..725b0ac0c3e4 100644
+index df9da0753444..12fe4ac58796 100644
 --- a/sound/soc/qcom/qdsp6/q6apm-dai.c
 +++ b/sound/soc/qcom/qdsp6/q6apm-dai.c
 @@ -323,6 +323,37 @@ static void event_handler_compr(uint32_t opcode, uint32_t token,

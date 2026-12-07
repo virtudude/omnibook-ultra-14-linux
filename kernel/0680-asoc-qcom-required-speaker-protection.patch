@@ -197,7 +197,7 @@ Assisted-by: Claude:claude-opus-5-5
  3 files changed, 174 insertions(+), 54 deletions(-)
 
 diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
-index ea1883063216..95cfadef12b9 100644
+index 385d71542621..9b86a8a61f8a 100644
 --- a/sound/soc/qcom/qdsp6/audioreach.c
 +++ b/sound/soc/qcom/qdsp6/audioreach.c
 @@ -47,10 +47,17 @@ struct sp_vi_r0t0_cfg {
@@ -219,7 +219,7 @@ index ea1883063216..95cfadef12b9 100644
  } sp_speaker_map;
  static DEFINE_MUTEX(sp_speaker_map_lock);
  
-@@ -1577,8 +1584,16 @@ void audioreach_get_sp_vi_r0t0(long *vals, unsigned int count)
+@@ -1583,8 +1590,16 @@ void audioreach_get_sp_vi_r0t0(long *vals, unsigned int count)
  	}
  }
  
@@ -237,7 +237,7 @@ index ea1883063216..95cfadef12b9 100644
  {
  	unsigned int i;
  
-@@ -1587,16 +1602,40 @@ int audioreach_sp_register_speaker_map(struct thermal_zone_device * const *tzs,
+@@ -1593,16 +1608,40 @@ int audioreach_sp_register_speaker_map(struct thermal_zone_device * const *tzs,
  
  	guard(mutex)(&sp_speaker_map_lock);
  
@@ -281,7 +281,7 @@ index ea1883063216..95cfadef12b9 100644
  /* Read each speaker's T0 in Q6 (degC * 64), 0 if its zone cannot be read */
  int audioreach_get_sp_vi_t0(long *vals, unsigned int count)
  {
-@@ -1685,10 +1724,12 @@ int audioreach_set_sp_vi_r0t0(struct device *dev, const long *vals, unsigned int
+@@ -1691,10 +1730,12 @@ int audioreach_set_sp_vi_r0t0(struct device *dev, const long *vals, unsigned int
  
  	for (i = 0; i < num_ch; i++) {
  		int r0_int, r0_frac;
@@ -296,7 +296,7 @@ index ea1883063216..95cfadef12b9 100644
  			 new.t0_cali_q6[i] / 64,
  			 abs((new.t0_cali_q6[i] % 64) * 1000 / 64),
  			 new.t0_cali_q6[i]);
-@@ -1864,6 +1905,56 @@ static void audioreach_arm_vi_calibration(void)
+@@ -1870,6 +1911,56 @@ static void audioreach_arm_vi_calibration(void)
  	memset(sp_vi_r0.seen_states, 0, sizeof(sp_vi_r0.seen_states));
  }
  
@@ -353,7 +353,7 @@ index ea1883063216..95cfadef12b9 100644
  static int audioreach_speaker_protection_vi(struct q6apm_graph *graph,
  					    const struct audioreach_module *module,
  					    const struct audioreach_module_config *mcfg,
-@@ -1875,20 +1966,16 @@ static int audioreach_speaker_protection_vi(struct q6apm_graph *graph,
+@@ -1881,20 +1972,16 @@ static int audioreach_speaker_protection_vi(struct q6apm_graph *graph,
  	struct apm_module_sp_vi_ex_mode_cfg *ex_cfg;
  	int op_sz, cm_sz, ex_sz;
  	struct apm_module_param_data *param_data;
@@ -378,7 +378,7 @@ index ea1883063216..95cfadef12b9 100644
  		return -EINVAL;
  	}
  
-@@ -1933,16 +2020,7 @@ static int audioreach_speaker_protection_vi(struct q6apm_graph *graph,
+@@ -1939,16 +2026,7 @@ static int audioreach_speaker_protection_vi(struct q6apm_graph *graph,
  	param_data->param_size = cm_sz - APM_MODULE_PARAM_DATA_SIZE;
  
  	cm_cfg->cfg.num_channels = num_speakers * 2;
@@ -396,7 +396,7 @@ index ea1883063216..95cfadef12b9 100644
  	p += cm_sz;
  
  	ex_cfg = p;
-@@ -2026,11 +2104,10 @@ static int audioreach_sp_vi_send_r0t0(struct q6apm_graph *graph,
+@@ -2032,11 +2110,10 @@ static int audioreach_sp_vi_send_r0t0(struct q6apm_graph *graph,
  		int r0_int, r0_frac;
  
  		r0_int = sp_vi_q24_to_int_frac(sp_vi_r0t0_cfg.r0_cali_q24[i], &r0_frac);
@@ -412,7 +412,7 @@ index ea1883063216..95cfadef12b9 100644
  	}
  	*sent = true;
  
-@@ -2256,6 +2333,12 @@ int audioreach_set_media_format(struct q6apm_graph *graph,
+@@ -2262,6 +2339,12 @@ int audioreach_set_media_format(struct q6apm_graph *graph,
  		rc = audioreach_gapless_set_media_format(graph, module, cfg);
  		break;
  	case MODULE_ID_SPEAKER_PROTECTION:
@@ -425,7 +425,7 @@ index ea1883063216..95cfadef12b9 100644
  		rc = audioreach_speaker_protection(graph, module);
  		if (!rc)
  			rc = audioreach_speaker_protection_static_cfg(graph, module);
-@@ -2274,6 +2357,9 @@ int audioreach_set_media_format(struct q6apm_graph *graph,
+@@ -2280,6 +2363,9 @@ int audioreach_set_media_format(struct q6apm_graph *graph,
  		rc = audioreach_speaker_protection_vi(graph, module, cfg, mode);
  		if (!rc)
  			rc = audioreach_speaker_protection_vi_static_cfg(graph, module);
@@ -450,7 +450,7 @@ index 6a08f52b7786..82d389f4e484 100644
  int audioreach_get_sp_vi_cal_state(long *vals, unsigned int count);
  int audioreach_add_sp_telemetry_controls(struct snd_soc_component *component);
 diff --git a/sound/soc/qcom/x1e80100.c b/sound/soc/qcom/x1e80100.c
-index 3b52151c41aa..746419a30ce7 100644
+index 8fded15f67b6..6508d5746b39 100644
 --- a/sound/soc/qcom/x1e80100.c
 +++ b/sound/soc/qcom/x1e80100.c
 @@ -3,6 +3,7 @@
@@ -461,7 +461,7 @@ index 3b52151c41aa..746419a30ce7 100644
  #include <linux/platform_device.h>
  #include <linux/soundwire/sdw.h>
  #include <linux/thermal.h>
-@@ -27,52 +28,82 @@ struct x1e80100_snd_data {
+@@ -27,46 +28,76 @@ struct x1e80100_snd_data {
  };
  
  /*
@@ -559,14 +559,16 @@ index 3b52151c41aa..746419a30ce7 100644
  }
  
  static void x1e80100_snd_exit(struct snd_soc_pcm_runtime *rtd)
- {
- 	if (snd_soc_rtd_to_cpu(rtd, 0)->id == WSA_CODEC_DMA_RX_0)
+@@ -76,7 +107,7 @@ static void x1e80100_snd_exit(struct snd_soc_pcm_runtime *rtd)
+ 
+ 	switch (cpu_dai->id) {
+ 	case WSA_CODEC_DMA_RX_0:
 -		audioreach_sp_register_speaker_map(NULL, 0);
 +		audioreach_sp_register_speaker_map(NULL, NULL, 0, false);
- }
- 
- static const struct {
-@@ -130,7 +161,9 @@ static int x1e80100_snd_init(struct snd_soc_pcm_runtime *rtd)
+ 		break;
+ 	case DISPLAY_PORT_RX_0:
+ 	case DISPLAY_PORT_RX_1 ... DISPLAY_PORT_RX_7:
+@@ -144,7 +175,9 @@ static int x1e80100_snd_init(struct snd_soc_pcm_runtime *rtd)
  
  	switch (cpu_dai->id) {
  	case WSA_CODEC_DMA_RX_0:
@@ -1155,7 +1157,7 @@ Assisted-by: Claude:claude-opus-5-5
  2 files changed, 31 insertions(+), 23 deletions(-)
 
 diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
-index 95cfadef12b9..0669ec4bf19a 100644
+index 9b86a8a61f8a..389686cc7f36 100644
 --- a/sound/soc/qcom/qdsp6/audioreach.c
 +++ b/sound/soc/qcom/qdsp6/audioreach.c
 @@ -27,6 +27,7 @@ enum sp_vi_cali_state {
@@ -1166,7 +1168,7 @@ index 95cfadef12b9..0669ec4bf19a 100644
  	enum sp_vi_cali_state state;
  	u32 num_ch;
  	s32 r0_cali_q24[MAX_SP_VI_SPEAKERS];
-@@ -1742,7 +1743,6 @@ void audioreach_vi_calibration_event(struct device *dev,
+@@ -1748,7 +1749,6 @@ void audioreach_vi_calibration_event(struct device *dev,
  				     const struct event_id_vi_per_spkr_calibration *cali,
  				     u32 num_ch)
  {
@@ -1174,7 +1176,7 @@ index 95cfadef12b9..0669ec4bf19a 100644
  	bool decisive = true;
  	bool success = true;
  	unsigned int i;
-@@ -1753,7 +1753,16 @@ void audioreach_vi_calibration_event(struct device *dev,
+@@ -1759,7 +1759,16 @@ void audioreach_vi_calibration_event(struct device *dev,
  	if (!sp_vi_r0.armed)
  		return;
  
@@ -1192,7 +1194,7 @@ index 95cfadef12b9..0669ec4bf19a 100644
  	if (!memchr_inv(sp_vi_r0.seen_states, 0, sizeof(sp_vi_r0.seen_states))) {
  		sp_vi_r0.state = SP_VI_CALI_RUNNING;
  		sp_vi_r0.num_ch = 0;
-@@ -1805,22 +1814,6 @@ void audioreach_vi_calibration_event(struct device *dev,
+@@ -1811,22 +1820,6 @@ void audioreach_vi_calibration_event(struct device *dev,
  			 i, r0_int, r0_frac, sp_vi_r0.r0_cali_q24[i]);
  	}
  
@@ -1215,7 +1217,7 @@ index 95cfadef12b9..0669ec4bf19a 100644
  	dev_info(dev, "VI calibration complete: %s\n", success ? "success" : "failed");
  }
  
-@@ -1836,7 +1829,7 @@ void audioreach_vi_calibration_abort(struct device *dev)
+@@ -1842,7 +1835,7 @@ void audioreach_vi_calibration_abort(struct device *dev)
  
  	sp_vi_r0.armed = false;
  
@@ -1224,7 +1226,7 @@ index 95cfadef12b9..0669ec4bf19a 100644
  	if (!memchr_inv(sp_vi_r0.seen_states, 0, sizeof(sp_vi_r0.seen_states)))
  		return;
  
-@@ -1897,12 +1890,21 @@ static int audioreach_register_events(struct q6apm_graph *graph,
+@@ -1903,12 +1896,21 @@ static int audioreach_register_events(struct q6apm_graph *graph,
  	return rc;
  }
  
@@ -1247,7 +1249,7 @@ index 95cfadef12b9..0669ec4bf19a 100644
  }
  
  /*
-@@ -1980,7 +1982,7 @@ static int audioreach_speaker_protection_vi(struct q6apm_graph *graph,
+@@ -1986,7 +1988,7 @@ static int audioreach_speaker_protection_vi(struct q6apm_graph *graph,
  	}
  
  	if (mode == PARAM_ID_SP_VI_OP_MODE_CALIBRATION) {
@@ -1302,7 +1304,7 @@ Assisted-by: Claude:claude-opus-5-5
  4 files changed, 158 insertions(+), 45 deletions(-)
 
 diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
-index 0669ec4bf19a..2a8a4d7e6150 100644
+index 389686cc7f36..dd64286ff337 100644
 --- a/sound/soc/qcom/qdsp6/audioreach.c
 +++ b/sound/soc/qcom/qdsp6/audioreach.c
 @@ -62,6 +62,8 @@ static struct {
@@ -1314,7 +1316,7 @@ index 0669ec4bf19a..2a8a4d7e6150 100644
  /* SubGraph Config */
  struct apm_sub_graph_data {
  	struct apm_sub_graph_cfg sub_graph_cfg;
-@@ -1637,6 +1639,68 @@ static void audioreach_sp_speaker_name(unsigned int i, char *name, size_t len)
+@@ -1643,6 +1645,68 @@ static void audioreach_sp_speaker_name(unsigned int i, char *name, size_t len)
  	strscpy(name, i < sp_speaker_map.num ? sp_speaker_map.name[i] : "?", len);
  }
  
@@ -1383,7 +1385,7 @@ index 0669ec4bf19a..2a8a4d7e6150 100644
  /* Read each speaker's T0 in Q6 (degC * 64), 0 if its zone cannot be read */
  int audioreach_get_sp_vi_t0(long *vals, unsigned int count)
  {
-@@ -1857,8 +1921,7 @@ EXPORT_SYMBOL_GPL(audioreach_vi_calibration_abort);
+@@ -1863,8 +1927,7 @@ EXPORT_SYMBOL_GPL(audioreach_vi_calibration_abort);
  static int audioreach_speaker_protection(struct q6apm_graph *graph,
  					 const struct audioreach_module *module)
  {
@@ -1393,7 +1395,7 @@ index 0669ec4bf19a..2a8a4d7e6150 100644
  }
  
  static int audioreach_register_events(struct q6apm_graph *graph,
-@@ -2254,6 +2317,76 @@ static int audioreach_speaker_protection_vi_static_cfg(struct q6apm_graph *graph
+@@ -2260,6 +2323,76 @@ static int audioreach_speaker_protection_vi_static_cfg(struct q6apm_graph *graph
  	return audioreach_speaker_protection_send_static_cfg(graph, module, "VI");
  }
  
@@ -1470,7 +1472,7 @@ index 0669ec4bf19a..2a8a4d7e6150 100644
  static bool audioreach_sg_contains_sp_vi(const struct audioreach_sub_graph *sg)
  {
  	const struct audioreach_container *c;
-@@ -2335,50 +2468,11 @@ int audioreach_set_media_format(struct q6apm_graph *graph,
+@@ -2341,50 +2474,11 @@ int audioreach_set_media_format(struct q6apm_graph *graph,
  		rc = audioreach_gapless_set_media_format(graph, module, cfg);
  		break;
  	case MODULE_ID_SPEAKER_PROTECTION:
@@ -1604,10 +1606,10 @@ Assisted-by: Claude:claude-opus-5-5
  1 file changed, 53 insertions(+)
 
 diff --git a/sound/soc/qcom/x1e80100.c b/sound/soc/qcom/x1e80100.c
-index 746419a30ce7..a993db485708 100644
+index 6508d5746b39..f79c6a5d4f08 100644
 --- a/sound/soc/qcom/x1e80100.c
 +++ b/sound/soc/qcom/x1e80100.c
-@@ -274,6 +274,47 @@ static int x1e80100_snd_hw_map_channels(unsigned int *ch_map, int num)
+@@ -288,6 +288,47 @@ static int x1e80100_snd_hw_map_channels(unsigned int *ch_map, int num)
  	return 0;
  }
  
@@ -1655,7 +1657,7 @@ index 746419a30ce7..a993db485708 100644
  static int x1e80100_snd_prepare(struct snd_pcm_substream *substream)
  {
  	struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(substream);
-@@ -286,6 +327,16 @@ static int x1e80100_snd_prepare(struct snd_pcm_substream *substream)
+@@ -300,6 +341,16 @@ static int x1e80100_snd_prepare(struct snd_pcm_substream *substream)
  	switch (cpu_dai->id) {
  	case WSA_CODEC_DMA_RX_0:
  	case WSA_CODEC_DMA_RX_1:
@@ -1672,7 +1674,7 @@ index 746419a30ce7..a993db485708 100644
  		ret = x1e80100_snd_hw_map_channels(rx_slot, channels);
  		if (ret)
  			return ret;
-@@ -366,6 +417,8 @@ static int x1e80100_platform_probe(struct platform_device *pdev)
+@@ -380,6 +431,8 @@ static int x1e80100_platform_probe(struct platform_device *pdev)
  
  	card->driver_name = of_device_get_match_data(dev);
  	x1e80100_add_be_ops(card);
@@ -1769,10 +1771,10 @@ index c1a1dbf34e9d..b8b9fc0fe097 100644
  int q6apm_enable_compress_module(struct device *dev, struct q6apm_graph *graph, bool en);
  int q6apm_remove_initial_silence(struct device *dev, struct q6apm_graph *graph, uint32_t samples);
 diff --git a/sound/soc/qcom/qdsp6/topology.c b/sound/soc/qcom/qdsp6/topology.c
-index 38e8cb99689a..a4276dd8b87b 100644
+index 64bfb25c885c..d287a2716973 100644
 --- a/sound/soc/qcom/qdsp6/topology.c
 +++ b/sound/soc/qcom/qdsp6/topology.c
-@@ -1438,6 +1438,16 @@ static int audioreach_put_audio_mixer(struct snd_kcontrol *kcontrol,
+@@ -1440,6 +1440,16 @@ static int audioreach_put_audio_mixer(struct snd_kcontrol *kcontrol,
  	struct q6apm *data = dev_get_drvdata(c->dev);
  
  	if (ucontrol->value.integer.value[0]) {

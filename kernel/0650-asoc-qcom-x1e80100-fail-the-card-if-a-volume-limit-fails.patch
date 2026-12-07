@@ -23,11 +23,11 @@ Assisted-by: Claude:claude-opus-5-5
  1 file changed, 58 insertions(+), 11 deletions(-)
 
 diff --git a/sound/soc/qcom/x1e80100.c b/sound/soc/qcom/x1e80100.c
-index 7a54f6d49f00..3b52151c41aa 100644
+index d4b09978509f..8fded15f67b6 100644
 --- a/sound/soc/qcom/x1e80100.c
 +++ b/sound/soc/qcom/x1e80100.c
-@@ -75,6 +75,50 @@ static void x1e80100_snd_exit(struct snd_soc_pcm_runtime *rtd)
- 		audioreach_sp_register_speaker_map(NULL, 0);
+@@ -89,6 +89,50 @@ static void x1e80100_snd_exit(struct snd_soc_pcm_runtime *rtd)
+ 	data->jack_setup = false;
  }
  
 +static const struct {
@@ -77,7 +77,7 @@ index 7a54f6d49f00..3b52151c41aa 100644
  static int x1e80100_snd_init(struct snd_soc_pcm_runtime *rtd)
  {
  	struct x1e80100_snd_data *data = snd_soc_card_get_drvdata(rtd->card);
-@@ -82,6 +126,7 @@ static int x1e80100_snd_init(struct snd_soc_pcm_runtime *rtd)
+@@ -96,6 +140,7 @@ static int x1e80100_snd_init(struct snd_soc_pcm_runtime *rtd)
  	struct snd_soc_card *card = rtd->card;
  	struct snd_soc_jack *dp_jack = NULL;
  	int dp_pcm_id = 0;
@@ -85,7 +85,7 @@ index 7a54f6d49f00..3b52151c41aa 100644
  
  	switch (cpu_dai->id) {
  	case WSA_CODEC_DMA_RX_0:
-@@ -94,16 +139,9 @@ static int x1e80100_snd_init(struct snd_soc_pcm_runtime *rtd)
+@@ -108,16 +153,9 @@ static int x1e80100_snd_init(struct snd_soc_pcm_runtime *rtd)
  		 * reduce the risk of speaker damage until we have active
  		 * speaker protection in place.
  		 */
@@ -105,7 +105,7 @@ index 7a54f6d49f00..3b52151c41aa 100644
  		break;
  	case DISPLAY_PORT_RX_0:
  		dp_pcm_id = 0;
-@@ -120,7 +158,16 @@ static int x1e80100_snd_init(struct snd_soc_pcm_runtime *rtd)
+@@ -134,7 +172,16 @@ static int x1e80100_snd_init(struct snd_soc_pcm_runtime *rtd)
  	if (dp_jack)
  		return qcom_snd_dp_jack_setup(rtd, dp_jack, dp_pcm_id);
  

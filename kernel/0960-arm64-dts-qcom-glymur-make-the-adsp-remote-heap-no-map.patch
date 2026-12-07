@@ -23,7 +23,7 @@ Signed-off-by: Jianping Li <jianping.li@oss.qualcomm.com>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/arch/arm64/boot/dts/qcom/glymur.dtsi b/arch/arm64/boot/dts/qcom/glymur.dtsi
-index 6bcd16381b68..7e1cc3935b37 100644
+index a537ab876525..515847f28f30 100644
 --- a/arch/arm64/boot/dts/qcom/glymur.dtsi
 +++ b/arch/arm64/boot/dts/qcom/glymur.dtsi
 @@ -690,7 +690,7 @@ smem_mem: smem@ffe00000 {

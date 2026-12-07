@@ -35,10 +35,10 @@ Assisted-by: Claude:claude-opus-5-5
  1 file changed, 57 insertions(+), 18 deletions(-)
 
 diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
-index f35cfe3d44b4..b5ef2902c2dd 100644
+index 0b8a959bf131..4cf84739f44a 100644
 --- a/sound/soc/qcom/qdsp6/audioreach.c
 +++ b/sound/soc/qcom/qdsp6/audioreach.c
-@@ -2377,6 +2377,12 @@ static int audioreach_sp_vi_send_r0t0(struct q6apm_graph *graph,
+@@ -2383,6 +2383,12 @@ static int audioreach_sp_vi_send_r0t0(struct q6apm_graph *graph,
  /* Keep each SET_CFG small; a larger single parameter is sent on its own */
  #define AR_SP_CFG_MAX_CHUNK_BYTES	512
  
@@ -51,7 +51,7 @@ index f35cfe3d44b4..b5ef2902c2dd 100644
  static int audioreach_speaker_protection_send_chunk(struct q6apm_graph *graph,
  						    const char *tag,
  						    const void *data, int size,
-@@ -2489,13 +2495,58 @@ static u32 audioreach_sp_blob_kernel_pid(const u8 *packed, u32 total)
+@@ -2495,13 +2501,58 @@ static u32 audioreach_sp_blob_kernel_pid(const u8 *packed, u32 total)
  	return 0;
  }
  
@@ -112,7 +112,7 @@ index f35cfe3d44b4..b5ef2902c2dd 100644
  
  	if (!module->data || !module->data->size) {
  		dev_err(graph->dev, "%s module 0x%x has no static cfg blob\n",
-@@ -2527,13 +2578,12 @@ static int audioreach_speaker_protection_send_static_cfg(struct q6apm_graph *gra
+@@ -2533,13 +2584,12 @@ static int audioreach_speaker_protection_send_static_cfg(struct q6apm_graph *gra
  		return total;
  	}
  
@@ -129,7 +129,7 @@ index f35cfe3d44b4..b5ef2902c2dd 100644
  		if (audioreach_sp_cfg_walk(word, num_words, module->instance_id, 0,
  					   NULL, packed, U32_MAX) != total)
  			return -EINVAL;
-@@ -2545,18 +2595,7 @@ static int audioreach_speaker_protection_send_static_cfg(struct q6apm_graph *gra
+@@ -2551,18 +2601,7 @@ static int audioreach_speaker_protection_send_static_cfg(struct q6apm_graph *gra
  		}
  	}
  
@@ -173,10 +173,10 @@ Assisted-by: Claude:claude-opus-5-5
  3 files changed, 99 insertions(+)
 
 diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
-index b5ef2902c2dd..02b9443525ad 100644
+index 4cf84739f44a..aa6ab691ce6a 100644
 --- a/sound/soc/qcom/qdsp6/audioreach.c
 +++ b/sound/soc/qcom/qdsp6/audioreach.c
-@@ -3030,6 +3030,86 @@ static bool audioreach_sg_contains_sp_vi(const struct audioreach_sub_graph *sg)
+@@ -3036,6 +3036,86 @@ static bool audioreach_sg_contains_sp_vi(const struct audioreach_sub_graph *sg)
  	return false;
  }
  
@@ -263,7 +263,7 @@ index b5ef2902c2dd..02b9443525ad 100644
  int audioreach_set_media_format(struct q6apm_graph *graph,
  				const struct audioreach_module *module,
  				const struct audioreach_module_config *cfg)
-@@ -3087,6 +3167,8 @@ int audioreach_set_media_format(struct q6apm_graph *graph,
+@@ -3093,6 +3173,8 @@ int audioreach_set_media_format(struct q6apm_graph *graph,
  		rc = audioreach_sal_set_media_format(graph, module, cfg);
  		if (!rc)
  			rc = audioreach_sal_limiter_enable(graph, module, true);
@@ -272,7 +272,7 @@ index b5ef2902c2dd..02b9443525ad 100644
  		break;
  	case MODULE_ID_MSIIR: {
  		const struct audioreach_module *next = audioreach_only_successor(module);
-@@ -3099,6 +3181,12 @@ int audioreach_set_media_format(struct q6apm_graph *graph,
+@@ -3105,6 +3187,12 @@ int audioreach_set_media_format(struct q6apm_graph *graph,
  	}
  	case MODULE_ID_MFC:
  		rc = audioreach_mfc_set_media_format(graph, module, cfg);
@@ -321,7 +321,7 @@ index 7b907fa4206f..0687e053ceae 100644
  
  struct audioreach_module_config {
 diff --git a/sound/soc/qcom/qdsp6/topology.c b/sound/soc/qcom/qdsp6/topology.c
-index 33566a04bc84..7cc7b015076c 100644
+index f742f32f753a..6399aea24b5e 100644
 --- a/sound/soc/qcom/qdsp6/topology.c
 +++ b/sound/soc/qcom/qdsp6/topology.c
 @@ -779,6 +779,7 @@ static int audioreach_widget_load_module_common(struct snd_soc_component *compon
@@ -373,10 +373,10 @@ index db62dc7f9c8a..c5334a222b62 100644
  /*
   * %AR_TKN_U32_SUB_GRAPH_INSTANCE_ID:		Sub Graph Instance Id
 diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
-index 02b9443525ad..4d714169e837 100644
+index aa6ab691ce6a..03627a39bd7b 100644
 --- a/sound/soc/qcom/qdsp6/audioreach.c
 +++ b/sound/soc/qcom/qdsp6/audioreach.c
-@@ -1534,6 +1534,176 @@ int audioreach_gain_set_vol_ctrl(struct q6apm *apm,
+@@ -1540,6 +1540,176 @@ int audioreach_gain_set_vol_ctrl(struct q6apm *apm,
  }
  EXPORT_SYMBOL_GPL(audioreach_gain_set_vol_ctrl);
  
@@ -660,7 +660,7 @@ index a940e23d7516..b3687f1cb026 100644
  
  struct audio_buffer {
 diff --git a/sound/soc/qcom/qdsp6/topology.c b/sound/soc/qcom/qdsp6/topology.c
-index 7cc7b015076c..248c7cb52b9a 100644
+index 6399aea24b5e..97f6cc1bd1aa 100644
 --- a/sound/soc/qcom/qdsp6/topology.c
 +++ b/sound/soc/qcom/qdsp6/topology.c
 @@ -9,6 +9,7 @@
@@ -718,7 +718,7 @@ index 7cc7b015076c..248c7cb52b9a 100644
  
  	ret = snd_soc_tplg_widget_bind_event(w, audioreach_widget_ops,
  					     ARRAY_SIZE(audioreach_widget_ops),
-@@ -1504,6 +1521,66 @@ static int audioreach_put_vol_ctrl_audio_mixer(struct snd_kcontrol *kcontrol,
+@@ -1506,6 +1523,66 @@ static int audioreach_put_vol_ctrl_audio_mixer(struct snd_kcontrol *kcontrol,
  	return 1;
  }
  
@@ -785,7 +785,7 @@ index 7cc7b015076c..248c7cb52b9a 100644
  static int audioreach_get_sp_op_mode(struct snd_kcontrol *kcontrol,
  				     struct snd_ctl_elem_value *ucontrol)
  {
-@@ -1678,6 +1755,13 @@ static int audioreach_control_load(struct snd_soc_component *scomp, int index,
+@@ -1680,6 +1757,13 @@ static int audioreach_control_load(struct snd_soc_component *scomp, int index,
  	struct snd_soc_dobj *dobj;
  	int ret = 0;
  
@@ -799,7 +799,7 @@ index 7cc7b015076c..248c7cb52b9a 100644
  	scontrol = kzalloc_obj(*scontrol);
  	if (!scontrol)
  		return -ENOMEM;
-@@ -1694,6 +1778,10 @@ static int audioreach_control_load(struct snd_soc_component *scomp, int index,
+@@ -1696,6 +1780,10 @@ static int audioreach_control_load(struct snd_soc_component *scomp, int index,
  		sm = (struct soc_mixer_control *)kc->private_value;
  		dobj = &sm->dobj;
  		break;
@@ -810,7 +810,7 @@ index 7cc7b015076c..248c7cb52b9a 100644
  	case SND_SOC_AR_TPLG_SP_R0T0_CTL:
  		sm = (struct soc_mixer_control *)kc->private_value;
  		dobj = &sm->dobj;
-@@ -1732,6 +1820,8 @@ static const struct snd_soc_tplg_kcontrol_ops audioreach_io_ops[] = {
+@@ -1734,6 +1822,8 @@ static const struct snd_soc_tplg_kcontrol_ops audioreach_io_ops[] = {
  		audioreach_put_sp_op_mode, snd_soc_info_enum_double},
  	{SND_SOC_AR_TPLG_SP_R0T0_CTL, audioreach_get_sp_r0t0,
  		audioreach_put_sp_r0t0, audioreach_info_sp_r0t0},

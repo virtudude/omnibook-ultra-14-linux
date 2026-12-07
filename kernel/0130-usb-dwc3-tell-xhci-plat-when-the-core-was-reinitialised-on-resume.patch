@@ -24,10 +24,10 @@ Assisted-by: Claude:claude-opus-5-5
  3 files changed, 23 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/usb/dwc3/core.c b/drivers/usb/dwc3/core.c
-index 372737f4750b..a750ff3f651c 100644
+index f4aa6a01e500..41a3c12dad80 100644
 --- a/drivers/usb/dwc3/core.c
 +++ b/drivers/usb/dwc3/core.c
-@@ -2639,8 +2639,10 @@ static int dwc3_resume_common(struct dwc3 *dwc, pm_message_t msg)
+@@ -2640,8 +2640,10 @@ static int dwc3_resume_common(struct dwc3 *dwc, pm_message_t msg)
  			if (ret)
  				return ret;
  			dwc3_set_prtcap(dwc, DWC3_GCTL_PRTCAP_HOST, true);
@@ -39,10 +39,10 @@ index 372737f4750b..a750ff3f651c 100644
  		for (i = 0; i < dwc->num_usb2_ports; i++) {
  			reg = dwc3_readl(dwc, DWC3_GUSB2PHYCFG(i));
 diff --git a/drivers/usb/dwc3/core.h b/drivers/usb/dwc3/core.h
-index f3dabb37f806..fae2ee72644e 100644
+index 267c922ca11b..1dc1a7eeb7c1 100644
 --- a/drivers/usb/dwc3/core.h
 +++ b/drivers/usb/dwc3/core.h
-@@ -1677,11 +1677,14 @@ static inline void dwc3_pre_run_stop(struct dwc3 *dwc, bool is_on)
+@@ -1678,11 +1678,14 @@ static inline void dwc3_pre_run_stop(struct dwc3 *dwc, bool is_on)
  #if IS_ENABLED(CONFIG_USB_DWC3_HOST) || IS_ENABLED(CONFIG_USB_DWC3_DUAL_ROLE)
  int dwc3_host_init(struct dwc3 *dwc);
  void dwc3_host_exit(struct dwc3 *dwc);
@@ -58,7 +58,7 @@ index f3dabb37f806..fae2ee72644e 100644
  
  #if IS_ENABLED(CONFIG_USB_DWC3_GADGET) || IS_ENABLED(CONFIG_USB_DWC3_DUAL_ROLE)
 diff --git a/drivers/usb/dwc3/host.c b/drivers/usb/dwc3/host.c
-index c5674161b2b0..a7c87e0c2fbc 100644
+index cd1e5204ac3a..70635f5e3344 100644
 --- a/drivers/usb/dwc3/host.c
 +++ b/drivers/usb/dwc3/host.c
 @@ -14,9 +14,7 @@
@@ -72,7 +72,7 @@ index c5674161b2b0..a7c87e0c2fbc 100644
  #include "../host/xhci-plat.h"
  #include "core.h"
  
-@@ -233,3 +231,20 @@ void dwc3_host_exit(struct dwc3 *dwc)
+@@ -237,3 +235,20 @@ void dwc3_host_exit(struct dwc3 *dwc)
  	dwc->xhci = NULL;
  }
  EXPORT_SYMBOL_GPL(dwc3_host_exit);

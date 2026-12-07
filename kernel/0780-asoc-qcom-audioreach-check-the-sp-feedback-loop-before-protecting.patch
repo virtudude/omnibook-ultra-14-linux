@@ -20,10 +20,10 @@ Assisted-by: Claude:claude-opus-5-5
  1 file changed, 100 insertions(+), 4 deletions(-)
 
 diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
-index ae855fe342df..05e000bb7024 100644
+index e2df5d2b71f3..ee6d1194aca8 100644
 --- a/sound/soc/qcom/qdsp6/audioreach.c
 +++ b/sound/soc/qcom/qdsp6/audioreach.c
-@@ -2986,6 +2986,7 @@ audioreach_only_successor(const struct audioreach_module *module)
+@@ -2992,6 +2992,7 @@ audioreach_only_successor(const struct audioreach_module *module)
  
  #define AR_LPAIF_INTF_TYPE_WSA	2
  #define AR_CODEC_INTF_IDX_RX0	1
@@ -31,7 +31,7 @@ index ae855fe342df..05e000bb7024 100644
  
  /* Is @sink the graph's only codec DMA sink, and the WSA RX0 (speaker) one? */
  static bool audioreach_is_only_speaker_sink(const struct audioreach_module *sink)
-@@ -3066,6 +3067,99 @@ audioreach_sp_rx_chain(const struct audioreach_module *sp)
+@@ -3072,6 +3073,99 @@ audioreach_sp_rx_chain(const struct audioreach_module *sp)
  	return ERR_PTR(-EINVAL);
  }
  
@@ -131,7 +131,7 @@ index ae855fe342df..05e000bb7024 100644
  #define PARAM_ID_MSIIR_TUNING_FILTER_ENABLE		0x08001020
  #define PARAM_ID_MSIIR_TUNING_FILTER_CONFIG_PARAMS	0x08001022
  
-@@ -3192,9 +3286,9 @@ static int audioreach_sp_rx_hpf(struct q6apm_graph *graph,
+@@ -3198,9 +3292,9 @@ static int audioreach_sp_rx_hpf(struct q6apm_graph *graph,
  
  /*
   * One SP RX and one SP VI; SP RX in its chain, behind the qualified
@@ -144,7 +144,7 @@ index ae855fe342df..05e000bb7024 100644
   */
  static int audioreach_sp_check_graph(struct q6apm_graph *graph)
  {
-@@ -3243,7 +3337,9 @@ static int audioreach_sp_check_graph(struct q6apm_graph *graph)
+@@ -3249,7 +3343,9 @@ static int audioreach_sp_check_graph(struct q6apm_graph *graph)
  			return -EPERM;
  		}
  

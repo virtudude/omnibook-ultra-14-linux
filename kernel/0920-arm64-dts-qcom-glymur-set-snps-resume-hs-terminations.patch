@@ -31,7 +31,7 @@ Signed-off-by: Bjorn Andersson <andersson@kernel.org>
  1 file changed, 5 insertions(+)
 
 diff --git a/arch/arm64/boot/dts/qcom/glymur.dtsi b/arch/arm64/boot/dts/qcom/glymur.dtsi
-index 3b5da3197235..58e56ec356d8 100644
+index d86dcc15532c..5fa3045d2880 100644
 --- a/arch/arm64/boot/dts/qcom/glymur.dtsi
 +++ b/arch/arm64/boot/dts/qcom/glymur.dtsi
 @@ -4999,6 +4999,7 @@ &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>,

@@ -23,7 +23,7 @@ Assisted-by: Claude:claude-opus-5-5
  1 file changed, 171 insertions(+), 143 deletions(-)
 
 diff --git a/sound/soc/qcom/qdsp6/topology.c b/sound/soc/qcom/qdsp6/topology.c
-index a4276dd8b87b..33566a04bc84 100644
+index d287a2716973..f742f32f753a 100644
 --- a/sound/soc/qcom/qdsp6/topology.c
 +++ b/sound/soc/qcom/qdsp6/topology.c
 @@ -252,146 +252,159 @@ static struct audioreach_module *audioreach_tplg_alloc_module(struct q6apm *apm,
@@ -448,7 +448,7 @@ index a4276dd8b87b..33566a04bc84 100644
  		list_del(&scontrol->node);
  		kfree(scontrol);
  		return 0;
-@@ -1616,11 +1640,15 @@ static int audioreach_control_load_mix(struct snd_soc_component *scomp,
+@@ -1618,11 +1642,15 @@ static int audioreach_control_load_mix(struct snd_soc_component *scomp,
  	int tkn_count = 0;
  
  	mc = container_of_const(hdr, struct snd_soc_tplg_mixer_control, hdr);

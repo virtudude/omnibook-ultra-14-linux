@@ -1,6 +1,6 @@
 # Kernel patches
 
-Patches for the HP OmniBook Ultra 14-kg0xxx on top of v7.4-rc2 (`7475ea8b5861`), and
+Patches for the HP OmniBook Ultra 14-kg0xxx on top of v7.4-rc5 (`fe6ff8d5d675`), and
 `omnibook.config`, the options this board needs on top of `defconfig` or a distro arm64
 config.
 
@@ -9,7 +9,7 @@ config.
 From a fresh clone:
 
 ```
-git clone --depth 1 --branch v7.4-rc2 https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+git clone --depth 1 --branch v7.4-rc5 https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
 cd linux
 git am --empty=drop /path/to/kernel/[0-9]*.patch
 make defconfig        # or copy your distro's arm64 config to .config
@@ -38,9 +38,9 @@ The number is the apply order, and the range says the subsystem:
 
 A dt-binding goes in the band of the driver that reads it.
 
-Two patches carry DTS changes outside the
-DTS band, so that their series stay whole: `0060` (the glymur videocc sleep clock, with its
-binding) and `0530` (the RFC ends with glymur-crd and ThinkPad T14s Gen 7 changes).
+One patch carries DTS changes outside the
+DTS band, so that its series stays whole: `0060` (the glymur videocc sleep clock, with its
+binding).
 
 Each file is an mbox written by `git format-patch`. It holds one commit, or several
 consecutive commits from one upstream series; then it starts with a `[PATCH 0/N]` cover
@@ -58,9 +58,9 @@ fix that would be sent upstream on its own keeps its own file.
 - `community`: carried in another public tree, never posted.
 - `ours`: written for this laptop, not posted.
 
-Audited 2026-11-12 against v7.4-rc2. Merge state was looked up in git by subject and
-patch-id, in mainline and in the maintainer trees named in Source; posting state comes
-from lore. Recheck the Drop when column at each rebase.
+Merge state was looked up in git by subject and patch-id, in mainline and in the
+maintainer trees named in Source; posting state comes from lore. Recheck the Drop when
+column at each rebase.
 
 | Patch | Origin | Source | Drop when |
 |---|---|---|---|
@@ -79,7 +79,6 @@ from lore. Recheck the Drop when column at each rebase.
 | `0220` | posted | Mohit Sharma, v1 2/2 [lore](https://lore.kernel.org/r/20261022144130.2443667-3-mohit.sharma@oss.qualcomm.com); 1/2 is in v7.4-rc2. Removes a 5 s audio stall at boot. | in mainline |
 | `0230` | posted | Jason Pettit, [lore](https://lore.kernel.org/r/20261101-hp-omnibook-v2-v2-3-1b99767deda0@oss.qualcomm.com). Applied to qcom `drivers-for-7.5` as 72bd92c0115f. UEFI variables. | base ≥ v7.5-rc1 |
 | `0240` | posted | Anandu Krishnan E, v3 [lore](https://lore.kernel.org/r/20261027-fastrpc-kvm-iommu-v3-v3-1-f3cd5c030c78@oss.qualcomm.com). Lets the audio PD load the speaker protection module. Never carry without `0960`. | in mainline |
-| `0250` | ours | NULL dereference when uefisecapp unbinds. `0690` reads EFI variables through it. | upstream equivalent |
 | `0260` | posted | Anandu Krishnan E, v3 [lore](https://lore.kernel.org/r/20261002-anandu-fastrpc-interrupted-invoke-v3-v3-1-31e90439d2ba@oss.qualcomm.com). Without it the audio DSP can crash on resume: the freezer interrupts `adsprpcd`'s pending call, and the retry sends it to the DSP a second time. Carried with four fixes squashed in: no `fl->lock` in the hard IRQ callback, no use of a context after `cctx->lock` is dropped, resume only with the same arguments, park only a call the DSP received. | `0260` lands with equivalent fixes |
 | `0280` | ours | Stops the TCSR syscon holding the RPMh XO clock prepared, which blocks sleep. Idea from [justririll/x1e-sleep](https://github.com/justririll/x1e-sleep). | upstream equivalent |
 | `0290` | posted | Bartosz Golaszewski, v11 1-2/2 [lore](https://lore.kernel.org/r/20261022-qce-fixes-broken-label-v11-1-0d33c34fd0c3@oss.qualcomm.com). The crypto node binds without registering algorithms, so the interconnects reach sync_state. | in mainline |
@@ -87,24 +86,12 @@ from lore. Recheck the Drop when column at each rebase.
 | `0296` | ours | RTC time, alarms and wake from s2idle through the SoCCP's ACPI Time and Alarm Device service, the path Windows uses. | upstream equivalent |
 | `0297` | ours | Two patches: `wakeup-on-state-change` for gpio-keys and its binding. A switch's wakeup stays unarmed while the switch is already in the state it wakes on. `0997` uses it for the lid. | upstream equivalent |
 | `0298` | ours | Three patches: the binding, a driver for the embedded controller based on Rahul Pon's [HP OmniBook 5 16 EC driver](https://github.com/theflyingrahul/linux-hp-omnibook-5-glymur), and mute LED control. Fan speed and EC thermistors (hwmon and thermal sensors), keyboard backlight level and timeout, mute LEDs, function-key lock and the F9/F11 hotkeys. `0998` describes the EC. | upstream equivalent |
-| `0310` | posted | Connor Abbott, v2 [lore](https://lore.kernel.org/r/20261029-drm-msm-gmem-base-fix-v2-1-26b338471b46@gmail.com). Queued in drm/msm `msm-fixes`. | in mainline |
-| `0320` | posted | Akhil P Oommen, Jie Zhang, "assorted-fixes-oct" v1 1-8/8 [lore](https://lore.kernel.org/r/20261024-assorted-fixes-oct-v1-1-2977f974ddb7@oss.qualcomm.com). Queued in drm/msm `msm-fixes`. 8/8 needs `qcom/gen80100_aqe.fw`. | in mainline |
-| `0330` | posted | Rob Clark, [lore](https://lore.kernel.org/r/20261029001601.82269-1-robin.clark@oss.qualcomm.com). Queued in drm/msm `msm-fixes`. | in mainline |
-| `0340` | posted | Rob Clark, four VM_BIND fixes [lore](https://lore.kernel.org/r/20261102172001.508440-2-robin.clark@oss.qualcomm.com). Queued in drm/msm `msm-fixes`. | in mainline |
-| `0350` | posted | Rob Clark, [lore](https://lore.kernel.org/r/20261104212048.21010-1-robin.clark@oss.qualcomm.com). Queued in drm/msm `msm-fixes`. | in mainline |
-| `0360` | posted | Bart Van Assche, [lore](https://lore.kernel.org/r/9671164f87138a0caf5c69b66129bbd6faf932f8.1793044688.git.bvanassche@acm.org). Queued in drm/msm `msm-fixes`. | in mainline |
 | `0370` | posted | Burke Cates, v1 [lore](https://lore.kernel.org/r/20261104072048.3486286-1-burke.cates@gmail.com). After a failed link training, the next blank doesn't reset the SoC. | in mainline |
 | `0380` | posted | Michael Burch, v2 [lore](https://lore.kernel.org/r/20261013172703.12273-1-me@michaelburch.net). Idle power. | in mainline |
 | `0390` | ours | 10 bpc eDP at boot instead of 6 bpc. | an upstream fix lands |
-| `0410` | posted | Miaoqing Pan, [lore](https://lore.kernel.org/r/20260915080053.918500-1-miaoqing.pan@oss.qualcomm.com). Applied to ath `ath-current` as 843a011534b0. | in mainline |
-| `0420` | posted | Lorenzo Bianconi, v2 [lore](https://lore.kernel.org/r/20261015-ath12k-fix-descap-multiple-rx-buf-v2-1-4cde055677ed@oss.qualcomm.com). Applied to ath `ath-current` as 1e678e37ff13. | in mainline |
-| `0430` | posted | Baochen Qiang, [lore](https://lore.kernel.org/r/20261029-ath12k-mcs15-v1-1-3bcfab101f00@oss.qualcomm.com). Applied to ath `ath-current` as 83d689bbe8f9. | in mainline |
 | `0440` | posted | Aishwarya R, two patches [lore](https://lore.kernel.org/r/20260925051036.2838210-2-aishwarya.r@oss.qualcomm.com). Applied to ath `ath-next` as c752394249f8, 02121aa4a012. `0450` is written on top of them. | base ≥ v7.5-rc1 |
 | `0450` | posted | Baochen Qiang, logical link id v5 1-11/11 [lore](https://lore.kernel.org/r/20261110-ath12k-logical-link-id-v5-1-26a3ed38db09@oss.qualcomm.com). Queued in ath `ath-next`. Fixes WPA3-SAE with MLO. | base ≥ v7.5-rc1 |
-| `0460` | posted | Shuai Zhang, [lore](https://lore.kernel.org/r/20261102094800.3225454-1-shuai.zhang@oss.qualcomm.com). In linux-next through the pwrseq tree. Bluetooth power-up. | in mainline |
-| `0510` | posted | Oleg Keri, [lore](https://lore.kernel.org/r/20261009082639.22662-1-okerixx@gmail.com). Applied to soundwire `fixes` as 6c067677192f. | in mainline |
-| `0520` | ours | Fixes a v7.4-rc2 regression: without it the sound card does not bind. ASoC `for-7.4` has an equivalent fix, d00ba321499c. | in mainline |
-| `0530` | posted | Srinivas Kandagatla and Ravi Hothi, RFC 01-23/23 [lore](https://lore.kernel.org/r/20261023171433.820092-2-srinivas.kandagatla@oss.qualcomm.com). WSA speaker protection with V/I feedback. | a non-RFC version is merged |
+| `0530` | posted | Srinivas Kandagatla and Ravi Hothi, RFC 01-21/23 [lore](https://lore.kernel.org/r/20261023171433.820092-2-srinivas.kandagatla@oss.qualcomm.com). WSA speaker protection with V/I feedback. Without 22-23/23, the glymur-crd and ThinkPad T14s Gen 7 device tree changes, which would move those boards onto this speaker protection path. | a non-RFC version is merged |
 | `0540` | community | Ravi Hothi, from Srinivas Kandagatla's `glymur` tree, [65aca3ef0d1f](https://github.com/Srinivas-Kandagatla/linux/commit/65aca3ef0d1fb2f6b20892f0d1a3a1ef391ccf7f). Not seen on a list. Without it the V/I ports clash on the bus. | merged upstream |
 | `0600` | ours | PA Volume TLV matches the measured WSA8845 gain. | upstream equivalent |
 | `0610` | ours | Negative temperatures wrapped. | upstream equivalent |
@@ -113,8 +100,8 @@ from lore. Recheck the Drop when column at each rebase.
 | `0650` | ours | A volume limit that failed left the speakers at reset gain, and the mix-path digital volumes had no limit. | upstream equivalent |
 | `0670` | ours | Out-of-bounds read on a module with too many output ports. | upstream equivalent |
 | `0680` | ours | Ten patches: lane order (Glymur lanes alternate between the two WSA macros), the V/I guard, calibration results reported but never applied, one checked SP RX/SP VI pass, `qcom,speaker-protection-required`, and their bindings (the WSA link has 18 DAIs). | upstream equivalent |
-| `0690` | ours | Factory R0/T0 from the `SmartAmpCalibrationData` UEFI variable. Needs `0250`. | upstream equivalent |
-| `0700` | ours | 2S battery settings, based on Jens Glathe's Surface Pro 11 change. | upstream equivalent |
+| `0690` | ours | Factory R0/T0 from the `SmartAmpCalibrationData` UEFI variable. | upstream equivalent |
+| `0700` | ours | 2S battery settings, based on Jens Glathe's Surface Pro 11 change (without its 4 Ohm settings). **Affects every board with WSA884x amps:** the 2S settings apply wherever the amp reports a 2S battery (`VPHX_SYS_EN_STATUS` = `0x2`), not only on this laptop. 1S boards (most X1E laptops) are unchanged, and an unknown status stays on 1S with a warning. Tested only on the OmniBook. | upstream equivalent |
 | `0710` | ours | DSP high-pass for the tweeters: SP RX only runs behind the one qualified high-pass profile, and nothing after SP RX may remix or amplify. | upstream equivalent |
 | `0720` | ours | Four patches: APM transaction tokens, large SET_CFG payloads through shared memory, release of those buffers once the DSP lets go of them, and teardown of failed graphs, set up again at the next start. | upstream equivalent |
 | `0730` | ours | Bounds checks on topology private data. | upstream equivalent |

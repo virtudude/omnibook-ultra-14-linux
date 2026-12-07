@@ -171,10 +171,10 @@ index 000000000000..d15054fe32de
 +		off and the two levels. The attribute is notified on the EC's
 +		keyboard backlight events.
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 222b7fc2c3aa..90d063393335 100644
+index 84cb98ef4c49..a47f42c20113 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -12259,6 +12259,14 @@ L:	platform-driver-x86@vger.kernel.org
+@@ -12257,6 +12257,14 @@ L:	platform-driver-x86@vger.kernel.org
  S:	Orphan
  F:	drivers/platform/x86/hp/tc1100-wmi.c
  
