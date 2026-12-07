@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<image>
+	<profiles>
+		<profile name="OmniBook-WS-Live" description="Fedora Workstation Live for the HP OmniBook Ultra 14-kg0xxx">
+			<requires profile="GNOME-Desktop"/>
+			<requires profile="LiveInstall"/>
+		</profile>
+		<profile name="OmniBook-KDE-Live" description="Fedora KDE Plasma Desktop Live for the HP OmniBook Ultra 14-kg0xxx">
+			<requires profile="KDE-Desktop"/>
+			<requires profile="LiveInstall"/>
+		</profile>
+	</profiles>
+	<repository type="rpm-md" alias="omnibook" priority="1" package_gpgcheck="@GPGCHECK@" profiles="OmniBook-WS-Live,OmniBook-KDE-Live">
+		<source path="@OMNIBOOK_REPO@">@SIGNING@</source>
+	</repository>
+	<packages type="bootstrap" patternType="plusRecommended" profiles="OmniBook-WS-Live">
+		<package name="fedora-release-workstation"/>
+	</packages>
+	<packages type="bootstrap" patternType="plusRecommended" profiles="OmniBook-KDE-Live">
+		<package name="fedora-release-kde"/>
+	</packages>
+	<packages type="image" patternType="plusRecommended" profiles="OmniBook-KDE-Live">
+		<package name="plasma-welcome-fedora"/>
+	</packages>
+	<packages type="image" patternType="plusRecommended" profiles="OmniBook-WS-Live,OmniBook-KDE-Live">
+		<package name="omnibook-support"/>
+		<package name="omnibook-firmware"/>
+	</packages>
+</image>
