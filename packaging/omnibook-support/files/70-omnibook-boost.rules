@@ -1,0 +1,2 @@
+# cpufreq rejects per-policy boost writes (tuned's boost=1) while global boost is off, and scmi-cpufreq starts with it off.
+ACTION=="add|bind", SUBSYSTEM=="scmi_protocol", DRIVER=="scmi-cpufreq", RUN+="/bin/sh -c 'echo 1 > /sys/devices/system/cpu/cpufreq/boost'"
