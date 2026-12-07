@@ -1,10 +1,15 @@
+# HP's Wi-Fi board data (103c:8e64); drop once Fedora's linux-firmware has this commit.
+%global ath12k_board_commit 13c0f7407dba912d9f29acd230e825977f28a0d6
+
 Name:           omnibook-support
 Version:        0.1.0
 Release:        1%{?snapinfo}%{?dist}
 Summary:        Configuration for the HP OmniBook Ultra 14-kg0xxx (Snapdragon X2 Elite)
-License:        GPL-2.0-only AND BSD-3-Clause
+License:        GPL-2.0-only AND BSD-3-Clause AND LicenseRef-Fedora-Firmware
 URL:            https://github.com/virtudude/omnibook-ultra-14-linux
 Source0:        %{name}-%{version}.tar.gz
+Source1:        https://gitlab.com/kernel-firmware/linux-firmware/-/raw/%{ath12k_board_commit}/ath12k/WCN7850/hw2.0/board-2.bin
+Source2:        https://gitlab.com/kernel-firmware/linux-firmware/-/raw/%{ath12k_board_commit}/LICENSES/LICENSE.QualcommAtheros_ath10k
 BuildArch:      noarch
 BuildRequires:  systemd-rpm-macros
 
@@ -26,13 +31,15 @@ kernel with its patches, except HP's firmware:
 - a kernel-install hook that gives every kernel this board's device tree;
 - the adsprpcd settings that load HP's speaker modules into the audio DSP;
 - the FastRPC machine config for the compute DSP (NPU);
-- GPU firmware in the initramfs.
+- GPU firmware in the initramfs;
+- HP's Wi-Fi board data, which Fedora's linux-firmware doesn't have yet.
 
 HP's firmware is not included; omnibook-firmware-extract (omnibook-firmware)
 installs it from HP's driver pack.
 
 %prep
 %autosetup
+cp %{SOURCE2} .
 
 %build
 
@@ -53,6 +60,7 @@ install -Dm644 files/omnibook-boot-setup.service %{buildroot}%{_unitdir}/omniboo
 install -Dm644 files/80-omnibook.preset %{buildroot}%{_presetdir}/80-omnibook.preset
 install -Dm644 files/omnibook-ultra-14.repo \
 	%{buildroot}%{_sysconfdir}/yum.repos.d/_copr:copr.fedorainfracloud.org:virtudude:omnibook-ultra-14.repo
+install -Dm644 %{SOURCE1} %{buildroot}%{_prefix}/lib/firmware/updates/ath12k/WCN7850/hw2.0/board-2.bin
 mkdir -p %{buildroot}%{_sharedstatedir}/%{name}
 
 %post
@@ -67,7 +75,7 @@ fi
 
 
 %files
-%license LICENSES/GPL-2.0.txt LICENSES/BSD-3-Clause.txt
+%license LICENSES/GPL-2.0.txt LICENSES/BSD-3-Clause.txt LICENSE.QualcommAtheros_ath10k
 %doc README.md
 %{_sbindir}/omnibook-boot-setup
 %{_prefix}/lib/kernel/install.d/95-omnibook-dtb.install
@@ -80,6 +88,7 @@ fi
 %{_prefix}/lib/dracut/dracut.conf.d/90-omnibook.conf
 %{_unitdir}/omnibook-boot-setup.service
 %{_presetdir}/80-omnibook.preset
+%{_prefix}/lib/firmware/updates/ath12k
 %config(noreplace) %{_sysconfdir}/yum.repos.d/_copr:copr.fedorainfracloud.org:virtudude:omnibook-ultra-14.repo
 %dir %{_sharedstatedir}/%{name}
 %ghost %{_sharedstatedir}/%{name}/boot-setup-done

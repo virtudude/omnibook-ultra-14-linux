@@ -8,7 +8,7 @@ Fedora packages for the HP OmniBook Ultra 14-kg0xxx, and how they're built and r
 | `kernel/release.conf` | The Fedora kernel build the series is based on, and the build number on top of it |
 | `kernel/check-series.sh` | A quick check of the series without a full kernel build |
 | `kernel/glymur-hp-omnibook-ultra-kg0xxx.json` | This laptop's SMBIOS hardware IDs, for the DTB-loader kernel |
-| `omnibook-support/` | UCM, boot setup, kernel-install hook, adsprpcd and FastRPC config, COPR repo file |
+| `omnibook-support/` | UCM, boot setup, kernel-install hook, adsprpcd and FastRPC config, Wi-Fi board data, COPR repo file |
 | `omnibook-firmware/` | `omnibook-firmware-extract`, which installs HP's firmware from the user's copy of the driver pack |
 | `make-srpm.sh` | Source RPMs of the two packages above |
 | `build-local.sh` | Builds everything in a rootless Fedora 45 container |

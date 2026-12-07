@@ -25,6 +25,17 @@ case $NAME in
 omnibook-support)
 	cp -a "$REPO/ucm2" "$REPO/LICENSES" "$REPO/README.md" "$STAGE/"
 	cp -a "$HERE/omnibook-support/files" "$STAGE/"
+	commit=$(sed -n 's/^%global[[:space:]]*ath12k_board_commit[[:space:]]*//p' "$SPEC")
+	[ -n "$commit" ] || { echo "$SPEC: no ath12k_board_commit" >&2; exit 1; }
+	for f in ath12k/WCN7850/hw2.0/board-2.bin LICENSES/LICENSE.QualcommAtheros_ath10k; do
+		cached=$CACHE/linux-firmware-$commit-${f//\//-}
+		if [ ! -s "$cached" ]; then
+			curl -fsSL --retry 3 -o "$cached.part" \
+				"https://gitlab.com/kernel-firmware/linux-firmware/-/raw/$commit/$f"
+			mv "$cached.part" "$cached"
+		fi
+		cp "$cached" "$WORK/SOURCES/${f##*/}"
+	done
 	;;
 omnibook-firmware)
 	cp -a "$REPO/audioreach-topology" "$REPO/LICENSES" "$STAGE/"
@@ -32,6 +43,7 @@ omnibook-firmware)
 	cp -a "$HERE/omnibook-firmware/omnibook-firmware-extract" "$STAGE/"
 	cp -a "$HERE/omnibook-firmware/README.md" "$STAGE/"
 	commit=$(sed -n 's/^UPSTREAM_COMMIT=//p' "$REPO/audioreach-topology/build.sh")
+	[ -n "$commit" ] || { echo "audioreach-topology/build.sh: no UPSTREAM_COMMIT" >&2; exit 1; }
 	tarball=audioreach-topology-$commit.tar.gz
 	if [ ! -s "$CACHE/$tarball" ]; then
 		curl -fsSL --retry 3 -o "$CACHE/$tarball.part" \

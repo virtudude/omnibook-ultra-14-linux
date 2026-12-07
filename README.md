@@ -86,7 +86,7 @@ These come from your distribution's linux-firmware packages:
 
 If drm/msm is in your initramfs, put the GPU files in it too.
 
-The Wi-Fi card (subsystem `103c:8e64`) has no entry in linux-firmware's `board-2.bin`, so ath12k falls back to generic board data.
+The Wi-Fi card (subsystem `103c:8e64`) needs the `board-2.bin` from linux-firmware commit `13c0f7407dba` (2026-11-30) or later; with older board data, 6 GHz connects but passes no traffic. omnibook-support installs it to `/usr/lib/firmware/updates/` until Fedora's linux-firmware has it.
 
 ### From HP's driver pack
 
