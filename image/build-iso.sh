@@ -21,7 +21,7 @@ MEMORY=${MEMORY:-6g}
 DESC_URL=https://forge.fedoraproject.org/releng/fedora-kiwi-descriptions.git
 DESC_REF=daf359394913068f4fc18a8b7aafc404caeb8257
 DESC_BRANCH=f45
-ARGS="mem_sleep_default=s2idle fw_devlink.sync_state=timeout deferred_probe_timeout=30"
+ARGS="mem_sleep_default=s2idle"
 
 while [ $# -gt 0 ]; do
 	case $1 in

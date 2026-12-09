@@ -69,8 +69,8 @@ Recommended kernel command line:
 | Option | Why |
 |---|---|
 | `mem_sleep_default=s2idle` | `deep` (PSCI SYSTEM_SUSPEND) fails on this firmware |
-| `fw_devlink.sync_state=timeout` | The GPU's GMU node has no driver, so the GCC and GPU clock controllers never sync and leave boot-on power domains on |
-| `deferred_probe_timeout=30` | Makes the previous option take effect on kernels built with `CONFIG_DRIVER_DEFERRED_PROBE_TIMEOUT=-1`, such as Fedora's |
+
+Upstream, the GPU's GMU node has no driver, so the GCC and GPU clock controllers never reach sync_state and keep boot-on power domains on, which stops suspend from reaching CX collapse. `kernel/0310` carries the posted series that gives it one. Don't use `deferred_probe_timeout=` instead: when the initramfs stage runs long (a LUKS prompt, live media) its timeout drops the audio macros' device links, and suspend with audio playing no longer reaches CX collapse.
 
 ## Firmware
 

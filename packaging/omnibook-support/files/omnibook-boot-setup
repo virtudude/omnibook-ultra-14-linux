@@ -25,11 +25,7 @@ fi
 
 DTB=qcom/glymur-hp-omnibook-ultra-kg0xxx.dtb
 # mem_sleep_default=s2idle: deep (PSCI SYSTEM_SUSPEND) fails on this firmware.
-# fw_devlink.sync_state=timeout: the GPU's GMU node has no driver, so clock
-#   controllers never sync and leave boot-on power domains on.
-# deferred_probe_timeout=30: makes the previous option take effect on kernels
-#   built with CONFIG_DRIVER_DEFERRED_PROBE_TIMEOUT=-1, such as Fedora's.
-ARGS="mem_sleep_default=s2idle fw_devlink.sync_state=timeout deferred_probe_timeout=30"
+ARGS="mem_sleep_default=s2idle"
 
 add_args_to_var() {
 	local file=$1 var=$2 arg cur
