@@ -108,6 +108,18 @@ new = block.replace('kernelcmdline="quiet rhgb"', f'kernelcmdline="quiet rhgb {a
 new = new.replace('publisher="Fedora Project"', 'publisher="omnibook-ultra-14-linux"')
 assert new.count(args) == 1 and "omnibook" in new, "liveinstall.xml: unexpected aarch64 type"
 open(p, "w").write(s.replace(block, new))
+
+# kernel-install ran in the build root: its entries carry the build host's paths and root UUID
+p = f"{desc}/config.sh"
+s = open(p).read()
+tail = "\nexit 0\n"
+assert s.endswith(tail), "config.sh: no final exit 0"
+s = s[:-len(tail)] + """
+if [[ "$kiwi_profiles" == *"OmniBook"* ]]; then
+	rm -f /boot/loader/entries/*.conf
+fi
+""" + tail
+open(p, "w").write(s)
 EOF
 
 BUILD="./kiwi-build --kiwi-file=Fedora.kiwi --image-type=iso --image-profile=$PROFILE --output-dir"
