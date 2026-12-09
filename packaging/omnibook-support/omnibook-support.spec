@@ -31,7 +31,8 @@ kernel with its patches, except HP's firmware:
   Fedora's kernel packages from replacing it;
 - a kernel-install hook that gives every kernel this board's device tree;
 - the adsprpcd settings that load HP's speaker modules into the audio DSP;
-- the FastRPC machine config for the compute DSP (NPU);
+- the FastRPC machine config for the compute DSP (NPU), and NPU access for
+  the logged-in user;
 - GPU firmware in the initramfs;
 - CPU boost, which the CPU frequency driver starts with off;
 - HP's Wi-Fi board data, which Fedora's linux-firmware doesn't have yet.
@@ -57,6 +58,7 @@ install -Dm644 files/50-omnibook-speaker-protection.conf \
 install -Dm644 files/hp-omnibook-ultra-14-kg0xxx.yaml \
 	%{buildroot}%{_datadir}/hexagon-dsp/conf.d/hp-omnibook-ultra-14-kg0xxx.yaml
 install -Dm644 files/70-omnibook-boost.rules %{buildroot}%{_udevrulesdir}/70-omnibook-boost.rules
+install -Dm644 files/70-omnibook-npu.rules %{buildroot}%{_udevrulesdir}/70-omnibook-npu.rules
 install -Dm644 files/90-omnibook.conf \
 	%{buildroot}%{_prefix}/lib/dracut/dracut.conf.d/90-omnibook.conf
 install -Dm644 files/omnibook-boot-setup.service %{buildroot}%{_unitdir}/omnibook-boot-setup.service
@@ -91,6 +93,7 @@ fi
 %dir %{_datadir}/hexagon-dsp/conf.d
 %{_datadir}/hexagon-dsp/conf.d/hp-omnibook-ultra-14-kg0xxx.yaml
 %{_udevrulesdir}/70-omnibook-boost.rules
+%{_udevrulesdir}/70-omnibook-npu.rules
 %{_prefix}/lib/dracut/dracut.conf.d/90-omnibook.conf
 %{_unitdir}/omnibook-boot-setup.service
 %{_presetdir}/80-omnibook.preset

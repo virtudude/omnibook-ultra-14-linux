@@ -1,0 +1,3 @@
+# The NPU: libfastrpc opens the CDSP node and allocates from the system DMA heap
+ACTION=="add", SUBSYSTEM=="misc", KERNEL=="fastrpc-cdsp", ATTR{[dmi/id]board_name}=="8F03", TAG+="uaccess"
+ACTION=="add", SUBSYSTEM=="dma_heap", KERNEL=="system", ATTR{[dmi/id]board_name}=="8F03", TAG+="uaccess"

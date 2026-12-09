@@ -129,7 +129,7 @@ The NPU runs ONNX models through the QNN execution provider, on the CDSP firmwar
        DSP_LIBRARY_PATH: glymur/HP/OmniBook-Ultra-14-kg0xxx/dsp
    ```
 
-3. Give the user access to `/dev/fastrpc-cdsp` (group `fastrpc`) and `/dev/dma_heap/system` (group `video`).
+3. Give the user access to `/dev/fastrpc-cdsp` and `/dev/dma_heap/system`. omnibook-support gives it to whoever is logged in at the laptop; without the package, add the user to group `fastrpc`.
 4. Install `onnxruntime-qnn` 2.5.0 (QAIRT 2.49.40) with `onnxruntime` 1.29.0 (wheels exist for Python 3.11 to 3.14), and register the EP with `ort.register_execution_provider_library`. Set `ADSP_LIBRARY_PATH` to the `onnxruntime_qnn` package directory, then the shell directory above, separated by `;`.
 
 `onnxruntime-qnn` 2.7.0 and later (QAIRT 2.51 and later) fail with HP's CDSP firmware: graph execution returns `QNN_GRAPH_ERROR_INVALID_HANDLE`.
