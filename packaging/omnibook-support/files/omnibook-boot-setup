@@ -72,6 +72,7 @@ if command -v grubby > /dev/null && ls /boot/loader/entries/*.conf > /dev/null 2
 fi
 for dir in /lib/modules/*/; do
 	kver=$(basename "$dir")
-	[ -f "$dir/vmlinuz" ] || continue
+	# kernel-uki-dtbloader installs only vmlinuz-dtbloader.efi
+	[ -f "$dir/vmlinuz" ] || [ -f "$dir/vmlinuz-dtbloader.efi" ] || continue
 	OMNIBOOK_FORCE=$FORCE /usr/lib/kernel/install.d/95-omnibook-dtb.install add "$kver" || true
 done
