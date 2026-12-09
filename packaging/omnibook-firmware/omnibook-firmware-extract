@@ -36,7 +36,11 @@ die() { echo "omnibook-firmware-extract: $*" >&2; exit 1; }
 [ "$(id -u)" = 0 ] || die "run as root"
 [ $# -eq 1 ] || usage
 
+# A live image boots from a read-only initramfs that dracut can't replace
+live() { grep -qw rd.live.image /proc/cmdline; }
+
 regen_initramfs() {
+	live && return 0
 	echo "Rebuilding the initramfs"
 	dracut -f --regenerate-all -q || echo "warning: dracut failed; run 'dracut -f --regenerate-all'" >&2
 }
@@ -130,5 +134,19 @@ put 644 "$WORK/tplg/$(basename "$TPLG")" "$TPLG"
 command -v restorecon > /dev/null && restorecon -RF "$FW" "$CDSP" "$ADSP" "$TPLG" 2> /dev/null || true
 
 echo "Installed HP's firmware ($(wc -l < "$MANIFEST") files)"
-regen_initramfs
-echo "Reboot to load it."
+if live; then
+	# adsp and cdsp stay offline until their firmware exists
+	for r in /sys/class/remoteproc/remoteproc*; do
+		name=$(cat "$r/name" 2> /dev/null) || continue
+		case $name in adsp | cdsp) ;; *) continue ;; esac
+		[ "$(cat "$r/state")" = offline ] || continue
+		if echo start > "$r/state"; then
+			echo "Started the $name."
+		else
+			echo "warning: couldn't start the $name; reboot to load it" >&2
+		fi
+	done
+else
+	regen_initramfs
+	echo "Reboot to load it."
+fi

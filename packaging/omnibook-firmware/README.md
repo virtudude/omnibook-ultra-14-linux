@@ -8,7 +8,7 @@ sudo omnibook-firmware-extract sp174082.exe  # or use your own copy (or a direct
 sudo omnibook-firmware-extract --remove      # delete what it installed
 ```
 
-Reboot afterwards.
+Reboot afterwards. On a Live ISO, it starts the audio and compute DSPs instead, so no reboot is needed.
 
 | From the driver pack | Installed to |
 |---|---|
