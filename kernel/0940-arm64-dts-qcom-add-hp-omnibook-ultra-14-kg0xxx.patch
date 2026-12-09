@@ -66,8 +66,8 @@ Signed-off-by: Jason Pettit <jason.pettit@oss.qualcomm.com>
 Link: https://patch.msgid.link/20261108-hp-omnibook-v2-v3-2-f489fd0bdf33@oss.qualcomm.com
 ---
  arch/arm64/boot/dts/qcom/Makefile             |    1 +
- .../qcom/glymur-hp-omnibook-ultra-kg0xxx.dts  | 1013 +++++++++++++++++
- 2 files changed, 1014 insertions(+)
+ .../qcom/glymur-hp-omnibook-ultra-kg0xxx.dts  | 1017 +++++++++++++++++
+ 2 files changed, 1018 insertions(+)
  create mode 100644 arch/arm64/boot/dts/qcom/glymur-hp-omnibook-ultra-kg0xxx.dts
 
 diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
@@ -87,7 +87,7 @@ new file mode 100644
 index 000000000000..1c5b6859079a
 --- /dev/null
 +++ b/arch/arm64/boot/dts/qcom/glymur-hp-omnibook-ultra-kg0xxx.dts
-@@ -0,0 +1,1013 @@
+@@ -0,0 +1,1017 @@
 +// SPDX-License-Identifier: BSD-3-Clause
 +/*
 + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
@@ -121,6 +121,10 @@ index 000000000000..1c5b6859079a
 +
 +		serial0 = &uart21;
 +		serial1 = &uart14;
++
++		/* The firmware keeps time here; the PMIC RTC starts at 1970 */
++		rtc0 = &pmic_glink;
++		rtc1 = &pmk8850_rtc;
 +	};
 +
 +	chosen {
@@ -156,7 +160,7 @@ index 000000000000..1c5b6859079a
 +		};
 +	};
 +
-+	pmic-glink {
++	pmic_glink: pmic-glink {
 +		compatible = "qcom,glymur-pmic-glink",
 +			     "qcom,pmic-glink";
 +		#address-cells = <1>;

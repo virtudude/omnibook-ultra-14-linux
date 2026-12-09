@@ -26,7 +26,7 @@ Working:
 - Battery status and charge limits (`charge_control_start_threshold` and `charge_control_end_threshold` on `qcom-battmgr-bat`)
 - CPU frequency scaling
 - Embedded controller (`hp-omnibook-ec`): fan speed, EC temperatures (hwmon and thermal zones `ec-therm1..3`), keyboard backlight level and timeout, mute LEDs
-- RTC with wake alarm (`rtc-qcom-tad`, usually `rtc1`)
+- RTC with wake alarm (`rtc-qcom-tad`, `rtc0`)
 - s2idle suspend and resume, reaching CX collapse and DDR self-refresh
 
 Not working: headphone jack, EFI variable writes, TPM, external DisplayPort over USB-C, wake from USB devices.
