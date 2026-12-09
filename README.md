@@ -52,8 +52,8 @@ sudo omnibook-firmware-extract --download
 
 Then reboot. The packages are:
 
-- `kernel`: Fedora's kernel package rebuilt with `kernel/` and `kernel/omnibook.config`, release `…omnibookN`. The COPR repository has priority over Fedora's, so Fedora's kernels, which lack these patches, don't replace it.
-- `omnibook-support`: the UCM files, the device tree and kernel command line setup (`omnibook-boot-setup`), a kernel-install hook that gives every kernel this board's device tree, the `adsprpcd` and FastRPC settings, and GPU firmware in the initramfs.
+- `kernel`: Fedora's kernel package rebuilt with `kernel/` and `kernel/omnibook.config`, release `…omnibookN`. The COPR repository has priority over Fedora's, and `omnibook-support` excludes Fedora's kernel packages, so Fedora's kernels, which lack these patches, don't replace it.
+- `omnibook-support`: the UCM files, the device tree and kernel command line setup (`omnibook-boot-setup`), a kernel-install hook that gives every kernel this board's device tree, a dnf override that keeps Fedora's kernel packages out, the `adsprpcd` and FastRPC settings, and GPU firmware in the initramfs.
 - `omnibook-firmware`: `omnibook-firmware-extract`, which installs the firmware below from HP's driver pack and builds the speaker topology. `--download` fetches SoftPaq sp174082 from HP; you can also pass your own copy.
 
 For a new install, either Live ISO from `image/` (Workstation with GNOME, or KDE Plasma) has all of this already: boot it with Secure Boot off, install, and run `omnibook-firmware-extract --download`. Its kernel picks this board's device tree on its own.

@@ -27,7 +27,8 @@ kernel with its patches, except HP's firmware:
 - the GRUB device tree and kernel command line options (omnibook-boot-setup,
   run on first install and once on the first boot of a new installation;
   removing the package leaves them in place);
-- the dnf repository with this board's kernel, ahead of Fedora's;
+- the dnf repository with this board's kernel, and a dnf override that keeps
+  Fedora's kernel packages from replacing it;
 - a kernel-install hook that gives every kernel this board's device tree;
 - the adsprpcd settings that load HP's speaker modules into the audio DSP;
 - the FastRPC machine config for the compute DSP (NPU);
@@ -62,6 +63,8 @@ install -Dm644 files/omnibook-boot-setup.service %{buildroot}%{_unitdir}/omniboo
 install -Dm644 files/80-omnibook.preset %{buildroot}%{_presetdir}/80-omnibook.preset
 install -Dm644 files/omnibook-ultra-14.repo \
 	%{buildroot}%{_sysconfdir}/yum.repos.d/_copr:copr.fedorainfracloud.org:virtudude:omnibook-ultra-14.repo
+install -Dm644 files/80-omnibook-kernel.repo \
+	%{buildroot}%{_datadir}/dnf5/repos.override.d/80-omnibook-kernel.repo
 install -Dm644 %{SOURCE1} %{buildroot}%{_prefix}/lib/firmware/updates/ath12k/WCN7850/hw2.0/board-2.bin
 mkdir -p %{buildroot}%{_sharedstatedir}/%{name}
 
@@ -92,6 +95,7 @@ fi
 %{_unitdir}/omnibook-boot-setup.service
 %{_presetdir}/80-omnibook.preset
 %{_prefix}/lib/firmware/updates/ath12k
+%{_datadir}/dnf5/repos.override.d/80-omnibook-kernel.repo
 %config(noreplace) %{_sysconfdir}/yum.repos.d/_copr:copr.fedorainfracloud.org:virtudude:omnibook-ultra-14.repo
 %dir %{_sharedstatedir}/%{name}
 %ghost %{_sharedstatedir}/%{name}/boot-setup-done
