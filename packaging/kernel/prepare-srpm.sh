@@ -39,7 +39,7 @@ done
 mkdir -p "$OUT" "$CACHE"
 OUT=$(cd "$OUT" && pwd)
 WORK=$(mktemp -d)
-trap 'rm -rf "$WORK"' EXIT
+trap 'rm -rf "$WORK" || :' EXIT
 
 SRPM_NAME=kernel-$VERSION-$RELEASE.src.rpm
 if [ ! -s "$CACHE/$SRPM_NAME" ]; then
@@ -61,7 +61,8 @@ echo "Applying kernel/ to $TARBALL + $REDHAT_PATCH"
 TREE=$WORK/tree
 mkdir -p "$TREE"
 tar -xf "$SOURCES/$TARBALL" -C "$TREE" --strip-components=1
-G() { git -C "$TREE" -c user.name=omnibook -c user.email=omnibook@localhost "$@"; }
+# No background gc: it still writes to .git while the EXIT trap removes it
+G() { git -C "$TREE" -c gc.auto=0 -c maintenance.auto=false -c user.name=omnibook -c user.email=omnibook@localhost "$@"; }
 G init -q
 G add -A
 G commit -qm upstream
