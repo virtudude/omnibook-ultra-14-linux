@@ -120,6 +120,12 @@ if [[ "$kiwi_profiles" == *"OmniBook"* ]]; then
 fi
 """ + tail
 open(p, "w").write(s)
+
+# kiwi 11.1.31 dropped --color-output, which only colours the log
+p = f"{desc}/kiwi-build"
+s = open(p).read()
+s = s.replace(" --color-output", "")
+open(p, "w").write(s)
 EOF
 
 BUILD="./kiwi-build --kiwi-file=Fedora.kiwi --image-type=iso --image-profile=$PROFILE --output-dir"
