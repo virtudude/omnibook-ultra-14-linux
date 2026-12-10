@@ -14,6 +14,11 @@ on:
 permissions:
   contents: read
 
+# Two runs would build ISOs from a repository the other is still changing
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 env:
   COPR_PROJECT: virtudude/omnibook-ultra-14
   COPR_CHROOT: fedora-45-aarch64
@@ -32,6 +37,7 @@ jobs:
       - name: Build the source RPMs
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          packaging/kernel/check-bump.sh
           . packaging/kernel/release.conf
           # In the workspace: in a container job the runner.temp expression gives the host path
           out=srpms-out
@@ -61,13 +67,22 @@ jobs:
         env:
           COPR_CONFIG: ${{ secrets.COPR_CONFIG }}
         run: |
+          umask 077
           mkdir -p ~/.config
           printf '%s\n' "$COPR_CONFIG" > ~/.config/copr
       - id: submit
         name: Submit
         run: |
+          # A build COPR already has is skipped, so re-running a release is safe
+          url=https://download.copr.fedorainfracloud.org/results/$COPR_PROJECT/$COPR_CHROOT/
+          built=$(dnf -q repoquery --repofrompath="copr,$url" --repo=copr \
+            --setopt=copr.skip_if_unavailable=0 --queryformat '%{sourcerpm}\n')
           ids=
           for srpm in srpms/*.src.rpm; do
+            if grep -qxF "$(basename "$srpm")" <<< "$built"; then
+              echo "$(basename "$srpm") is already in COPR"
+              continue
+            fi
             timeout=
             case $(basename "$srpm") in kernel-*) timeout="--timeout 108000" ;; esac
             out=$(copr-cli build --nowait $timeout --chroot "$COPR_CHROOT" "$COPR_PROJECT" "$srpm")
@@ -90,9 +105,11 @@ jobs:
         env:
           COPR_CONFIG: ${{ secrets.COPR_CONFIG }}
         run: |
+          umask 077
           mkdir -p ~/.config
           printf '%s\n' "$COPR_CONFIG" > ~/.config/copr
       - name: Wait for the builds
+        if: needs.copr-submit.outputs.builds != ''
         run: copr-cli watch-build ${{ needs.copr-submit.outputs.builds }}
 
   iso:
@@ -123,6 +140,7 @@ jobs:
             ${{ runner.temp }}/iso/*.iso
             ${{ runner.temp }}/iso/*.iso.sha256
           compression-level: 0
+          retention-days: 3
 
   publish:
     needs: iso
@@ -136,18 +154,25 @@ jobs:
           pattern: iso-*
           merge-multiple: true
           path: iso
-      - name: Split (GitHub limits release assets to 2 GiB)
+      - name: Name after the tag, and split (GitHub limits release assets to 2 GiB)
         run: |
           cd iso
           for iso in *.iso; do
+            new=$(sed -E "s/-Live-[0-9]{8}\./-Live-$GITHUB_REF_NAME./" <<< "$iso")
+            mv "$iso" "$new"
+            sed "s/$iso/$new/" "$iso.sha256" > "$new.sha256"
+            rm "$iso.sha256"
+            iso=$new
             split -b 1900M -d "$iso" "$iso.part"
             rm "$iso"
           done
           ls -la
-      - name: Create the draft release
+      - name: Create the draft release and upload the ISOs
         env:
           GH_TOKEN: ${{ github.token }}
+        # Re-runnable: an earlier attempt may have left the draft with some of the parts
         run: |
-          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft \
-            --notes "Join an ISO's parts with: cat NAME.iso.part* > NAME.iso, then check it against NAME.iso.sha256." \
-            iso/*
+          gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1 ||
+            gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft \
+              --notes "Join an ISO's parts with \`cat NAME.iso.part* > NAME.iso\` (Windows: \`copy /b NAME.iso.part00+NAME.iso.part01 NAME.iso\`), then check it against NAME.iso.sha256."
+          gh release upload "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --clobber iso/*

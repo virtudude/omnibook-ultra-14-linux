@@ -18,12 +18,18 @@ jobs:
           dnf -y -q install git-core make gcc flex bison bc perl python3 openssl-devel
           elfutils-libelf-devel dtc rpm cpio curl xz rpm-build
       - uses: actions/checkout@v4
+        with:
+          # check-bump.sh compares against the last v* tag
+          fetch-depth: 0
       - uses: actions/cache@v4
         with:
           path: ~/.cache/omnibook-srpm
           key: fedora-srpm-${{ hashFiles('packaging/kernel/release.conf') }}
       - name: Check the series
-        run: packaging/kernel/check-series.sh "$RUNNER_TEMP/check"
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          packaging/kernel/check-bump.sh
+          packaging/kernel/check-series.sh "$RUNNER_TEMP/check"
       - name: Build the kernel source RPM
         run: |
           . packaging/kernel/release.conf
